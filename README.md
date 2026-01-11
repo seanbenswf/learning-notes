@@ -1,0 +1,184 @@
+# 🎓 Learning Notes & Research Lab
+
+个人学习笔记库 + 科研项目知识库
+
+- **通用编程技巧** - Shell、C++、Python、系统工具等
+- **项目研究笔记** - 与具体科研项目相关的知识和发现
+- **算法与模式** - 数据结构、常见算法、最佳实践
+
+## 📚 快速导航
+
+### 📖 通用笔记分类
+
+| 分类 | 链接 | 说明 |
+|------|------|------|
+| 🐚 Shell & Git | [shell/](shell/) | bash、zsh、git 工作流、系统命令 |
+| ⚙️ C++ | [cpp/](cpp/) | STL、现代 C++、性能优化、编译调试 |
+| 🐍 Python | [python/](python/) | NumPy/Pandas、异步编程、数据处理 |
+| 📊 系统 & 工具 | [system/](system/) | Linux/macOS、Docker、DevOps、性能监控 |
+| 📈 算法 & 数据结构 | [algorithms/](algorithms/) | 常见模式、复杂度分析、设计思想 |
+| 🔧 杂项 | [misc/](misc/) | VS Code、编辑器技巧、有用资源 |
+
+### 🔬 科研项目笔记
+
+| 项目 | 链接 | 状态 |
+|------|------|------|
+| 🧬 DFT1 Sequence Reconstruction | [projects/DFT1_generic_orbit/](projects/DFT1_generic_orbit/) | 🟢 Active |
+| 📊 其他项目... | [projects/](projects/) | 待补充 |
+
+## ⚡ 快速参考
+
+- **常用命令速查** → [QUICK_REFERENCE.md](QUICK_REFERENCE.md)
+- **DFT1 项目索引** → [projects/DFT1_generic_orbit/INDEX.md](projects/DFT1_generic_orbit/INDEX.md)
+- **全文搜索** → 本仓库 GitHub 搜索功能
+
+## 🎯 项目与笔记的联动
+
+```
+DFT1_generic_orbit (主项目仓库)
+├── 核心代码
+├── README.md
+└── 链接 → learning-notes/projects/DFT1_generic_orbit/
+          ├── 实现笔记
+          ├── 优化日志  
+          ├── 算法探讨
+          └── 调试记录
+```
+
+**优势**：
+- 📝 技术决策可追溯
+- 🔍 便于知识检索
+- 📌 项目经验复用
+- 🚀 加速类似项目开发
+
+## 📝 笔记模板
+
+新笔记推荐结构：
+
+```markdown
+# 主题标题
+
+## 概述
+简要说明这个技巧的作用和应用场景。
+
+## 快速示例  
+最简洁的可运行代码示例。
+
+## 详细说明
+原理、细节、最佳实践。
+
+## 常见坑
+容易出现的错误和解决方案。
+
+## 参考资源
+- [链接名](url)
+
+## 相关笔记
+如果与科研项目相关，链接到项目笔记。
+```
+
+## 🏷️ 标签系统
+
+- `#basic` - 基础知识
+- `#advanced` - 进阶技巧
+- `#performance` - 性能优化
+- `#pitfall` - 常见坑
+- `#dft1` - DFT1 项目相关
+- `#research` - 科研相关
+- `#experiment` - 实验性功能
+- `#oneshot` - 一次性工具
+
+## 🔄 日常工作流
+
+### 添加通用笔记
+```bash
+cd ~/learning-notes
+echo "# 新笔记" > shell/new_tip.md
+# 编辑内容
+git add . && git commit -m "Add: shell/new_tip.md" && git push
+```
+
+### 添加项目笔记
+```bash
+cd ~/learning-notes
+echo "# 项目发现" > projects/DFT1_generic_orbit/findings.md
+# 编辑内容
+git add . && git commit -m "DFT1: 新发现或优化日志" && git push
+```
+
+### 从项目引用笔记
+
+在 `DFT1_generic_orbit/README.md` 中：
+```markdown
+## 相关学习笔记
+- [C++ 性能优化](https://github.com/用户名/learning-notes/blob/main/cpp/performance.md)
+- [DFT1 实现细节](https://github.com/用户名/learning-notes/blob/main/projects/DFT1_generic_orbit/implementation.md)
+- [并行编程技巧](https://github.com/用户名/learning-notes/blob/main/cpp/parallel.md)
+```
+
+## 💻 快速命令
+
+### 设置别名
+```bash
+# 加到 ~/.zshrc 或 ~/.bashrc
+alias notes='cd ~/learning-notes'
+alias notes-edit='code ~/learning-notes'
+alias notes-push='cd ~/learning-notes && git add . && git commit -m "Daily update" && git push'
+alias notes-dft1='code ~/learning-notes/projects/DFT1_generic_orbit'
+```
+
+### 快速搜索
+```bash
+# 搜索笔记内容
+grep -r "关键词" ~/learning-notes --include="*.md"
+
+# 搜索 DFT1 相关笔记
+grep -r "DFT1\|#dft1" ~/learning-notes --include="*.md"
+
+# 找出所有有待完成的项目
+grep -r "TODO\|FIXME" ~/learning-notes --include="*.md"
+```
+
+## 📊 统计
+
+- **总笔记数**: 20+
+- **项目笔记**: DFT1 (15+)
+- **更新频率**: 每周 2-3 次
+- **最后更新**: 2026-01-11
+
+## 🎓 使用场景
+
+### 场景 1: 开发新功能时学习相关技巧
+1. 在项目中识别需要的技术（如 C++ 并行编程）
+2. 在 `cpp/parallel.md` 中查阅最佳实践
+3. 实现功能后，在 `projects/DFT1_generic_orbit/` 中记录应用
+4. 标记 `#dft1` 便于后续查找
+
+### 场景 2: 性能优化时追踪决策
+1. 在 `projects/DFT1_generic_orbit/optimization.md` 记录问题
+2. 参考 `cpp/performance.md` 中的优化技巧
+3. 实现和测试，记录性能对比
+4. 更新项目笔记和主项目 README
+
+### 场景 3: 跨项目知识复用
+1. 在 `projects/` 中查找相似的已解决问题
+2. 参考通用笔记中的解决方案
+3. 加快新项目的开发速度
+
+## 🚀 持续目标
+
+- 🎯 建立完整的个人知识体系
+- 📚 为每个科研项目创建详细笔记
+- 🔗 形成项目和通用知识的联动
+- 📈 定期审视和整理，避免信息过时
+- 🤝 便于与团队成员分享和协作
+
+## 📄 许可证
+
+MIT License - 自由使用和分享
+
+---
+
+**提示**: 此仓库与 [DFT1_generic_orbit](https://github.com/用户名/DFT1_generic_orbit) 配合使用效果最佳。
+
+**建议**: 在两个仓库的 README 中相互链接，形成完整的知识管理系统。

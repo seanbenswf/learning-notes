@@ -1,0 +1,68 @@
+# Binaries and object files
+*.o
+*.a
+*.so
+*.exe
+*.dll
+*.dylib
+
+# Executables
+build/
+dist/
+bin/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+env/
+
+# C++
+*.out
+CMakeFiles/
+cmake_install.cmake
+CMakeCache.txt
+*.cmake
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+*.code-workspace
+.project
+.classpath
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*~
+
+# Research-specific
+results/
+output/
+*.csv
+*.txt.bak
+
+# Large data files (if needed)
+data/large/
+*.bin
+*.data
+
+# Keep directories structure
+!.gitkeep

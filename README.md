@@ -17,6 +17,7 @@
 | 🐍 Python | [python/](python/) | NumPy/Pandas、异步编程、数据处理 |
 | 📊 系统 & 工具 | [system/](system/) | Linux/macOS、Docker、DevOps、性能监控 |
 | 📈 算法 & 数据结构 | [algorithms/](algorithms/) | 常见模式、复杂度分析、设计思想 |
+| ✍️ 学术写作 | [writing/](writing/) | 论文句式、逻辑框架、说服力工具箱 |
 | 🔧 杂项 | [misc/](misc/) | VS Code、编辑器技巧、有用资源 |
 
 ### 🔬 科研项目笔记

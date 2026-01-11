@@ -47,9 +47,49 @@ dirs                         # 查看目录栈
 cat file | grep "pattern" | awk '{print $1}' | sort | uniq -c
 grep "pattern" file | cut -d: -f1 | sort | uniq
 
+# 文件分割 #split #file-ops
+cat * | split -l 100 -d -a 3 - split/prefix_
+# -l 100: 每个文件100行
+# -d: 使用数字后缀 (00, 01, 02...)
+# -a 3: 后缀长度为3位
+# -: 从标准输入读取
+# split/prefix_: 输出目录和文件前缀
+
 # 批量操作
 for f in *.txt; do echo "Processing $f"; done
 find . -name "*.log" -type f -exec rm {} \;
+
+# 并行处理 #parallel #performance
+# 安装: brew install parallel (macOS)
+parallel echo ::: A B C                          # 并行执行简单命令
+parallel gzip ::: *.txt                          # 并行压缩多个文件
+parallel -j 4 ./process.sh ::: *.dat             # 限制并行数为4
+ls *.jpg | parallel convert {} {.}.png          # {}: 完整文件名, {.}: 去扩展名
+parallel --jobs 50% command ::: file1 file2      # 使用50%的CPU核心
+cat urls.txt | parallel -j 8 wget {}             # 并行下载
+parallel -a input.txt ./script.sh                # 从文件读取参数
+parallel echo {1} {2} ::: A B ::: 1 2            # 笛卡尔积 (A 1, A 2, B 1, B 2)
+
+# 文本处理 - sed #sed #text-processing
+# 行内替换（不修改原文件）
+sed 's/old/new/g' file.txt
+# 原地批量替换（-i 选项，macOS 需加空字符串）
+sed -i '' 's/foo/bar/g' *.txt
+# 删除包含关键字的行
+grep -v 'pattern' file.txt | sed '/pattern/d'
+# 删除第2-4行
+sed '2,4d' file.txt
+# 在第3行后插入内容
+sed '3a\\
+new line' file.txt
+# 只打印匹配行（等价于grep）
+sed -n '/pattern/p' file.txt
+# 多重替换（分号分隔）
+sed 's/foo/bar/g; s/abc/xyz/g' file.txt
+# 提取第1-5行
+sed -n '1,5p' file.txt
+# 批量处理所有txt文件
+find . -name "*.txt" -exec sed -i '' 's/old/new/g' {} +
 
 # 查找占用端口的进程
 lsof -i :8080                # macOS/Linux

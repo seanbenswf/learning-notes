@@ -264,12 +264,60 @@ wc -l large_file.txt              # 统计行数
 tail -f log.txt                   # 实时查看日志
 ```
 
+### grep 快速用法 #grep #search
+```bash
+# 基础搜索
+grep "pattern" file.txt              # 在文件中搜索
+grep -i "pattern" file.txt           # 忽略大小写
+grep -v "pattern" file.txt           # 反向匹配（排除包含pattern的行）
+grep -w "word" file.txt              # 精确匹配单词
+grep -n "pattern" file.txt           # 显示行号
+grep -c "pattern" file.txt           # 只显示匹配行数
+
+# 递归搜索
+grep -r "pattern" .                  # 递归搜索当前目录
+grep -r "pattern" . --include="*.cpp"  # 只搜索 .cpp 文件
+grep -r "pattern" . --exclude="*.log"  # 排除 .log 文件
+grep -r "pattern" . --exclude-dir=build # 排除目录
+grep -rn "pattern" src/              # 递归+行号
+
+# 上下文显示
+grep -A 3 "pattern" file.txt         # 显示匹配行及后3行
+grep -B 3 "pattern" file.txt         # 显示匹配行及前3行
+grep -C 3 "pattern" file.txt         # 显示匹配行及前后各3行
+
+# 正则表达式
+grep -E "pattern1|pattern2" file.txt # 扩展正则（或关系）
+grep -E "^pattern" file.txt          # 行首匹配
+grep -E "pattern$" file.txt          # 行尾匹配
+grep -E "[0-9]+" file.txt            # 匹配数字
+grep -P "\\d+" file.txt               # Perl正则（更强大）
+
+# 多文件搜索
+grep "pattern" file1 file2 file3    # 搜索多个文件
+grep "pattern" *.txt                # 通配符搜索
+cat files.txt | xargs grep "pattern" # 从文件列表搜索
+
+# 性能优化
+grep -F "literal_string" file.txt   # 固定字符串搜索（更快）
+grep --color=auto "pattern" file.txt # 高亮显示匹配
+
+# 实用组合
+grep -r "TODO\|FIXME" . --include="*.cpp" --color # 查找所有TODO
+grep -rn "#include" . --include="*.h" | wc -l     # 统计include数量
+grep -r "error" log/ | cut -d: -f1 | sort | uniq  # 找出有错误的文件
+
+# 替代工具（更快）
+rg "pattern"                         # ripgrep - 推荐！
+ag "pattern"                         # the_silver_searcher
+ack "pattern"                        # ack（Perl实现）
+```
+
 ### 快速搜索
 ```bash
-grep -r "pattern" . --include="*.cpp"  # 搜索所有 .cpp 文件
-rg "pattern"                           # 更快的 ripgrep（需要安装）
 find . -name "*.txt" -type f           # 查找文件
 find . -name "*.log" -mtime +7         # 查找 7 天前的日志
+find . -type f -size +100M             # 查找大于100MB的文件
 ```
 
 ## 常见问题速查
@@ -284,14 +332,40 @@ find . -name "*.log" -mtime +7         # 查找 7 天前的日志
 | 编译错误 "文件未找到" | 检查 include 路径；确认文件存在 |
 | 链接错误 "undefined reference" | 检查库是否被链接；检查符号定义 |
 
+## AI 开发工具
+
+### Claude Code + MCP 配置
+```bash
+# 查看MCP服务器状态
+claude mcp list
+
+# 添加/移除MCP服务器
+claude mcp add <name> <command> [args...]
+claude mcp remove <name>
+```
+
+### 已配置的AI工具
+
+**Codex** - OpenAI代码生成模型
+- 工具: `mcp__codex__codex`
+- 用途: 代码生成、代码审查
+
+**Gemini** - Google大语言模型
+- 工具: `mcp__gemini__gemini_query`
+- 模型: `gemini-2.5-flash` (默认), `gemini-3-flash-preview`, `gemini-2.5-flash-lite`
+- 用途: 通用问答、代码解释、文档生成
+
+详细配置见: [ai_tools/](./ai_tools/)
+
 ## 快速链接
 
 - [C++ Reference](https://en.cppreference.com/)
 - [Python Docs](https://docs.python.org/3/)
 - [Git Documentation](https://git-scm.com/doc)
 - [macOS man pages](https://developer.apple.com/library/archive/documentation/OpenSource/Conceptual/ShellScripting/Introduction/Introduction.html)
+- [AI Tools](./ai_tools/) - AI工具配置与使用
 
 ---
 
-**更新频率**: 每周更新一次  
-**最后更新**: 2026-01-11
+**更新频率**: 每周更新一次
+**最后更新**: 2026-01-12

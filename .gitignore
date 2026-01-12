@@ -66,3 +66,12 @@ data/large/
 
 # Keep directories structure
 !.gitkeep
+
+# Node.js and npm
+node_modules/
+package-lock.json
+*.js.map
+
+# MCP Server files (should be in ~/.claude/mcp-servers/)
+*-mcp-server.js
+test-*.js

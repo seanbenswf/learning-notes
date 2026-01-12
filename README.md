@@ -18,6 +18,7 @@
 | 📊 系统 & 工具 | [system/](system/) | Linux/macOS、Docker、DevOps、性能监控 |
 | 📈 算法 & 数据结构 | [algorithms/](algorithms/) | 常见模式、复杂度分析、设计思想 |
 | ✍️ 学术写作 | [writing/](writing/) | 论文句式、逻辑框架、说服力工具箱 |
+| 🤖 AI 开发工具 | [ai_tools/](ai_tools/) | Claude Code、Codex、Gemini 多模型协同 |
 | 🔧 杂项 | [misc/](misc/) | VS Code、编辑器技巧、有用资源 |
 
 ### 🔬 科研项目笔记
@@ -30,6 +31,7 @@
 ## ⚡ 快速参考
 
 - **常用命令速查** → [QUICK_REFERENCE.md](QUICK_REFERENCE.md)
+- **AI 开发工具** → [ai_tools/](ai_tools/) - Claude Code + Codex + Gemini 协同配置
 - **DFT1 项目索引** → [projects/DFT1_generic_orbit/INDEX.md](projects/DFT1_generic_orbit/INDEX.md)
 - **全文搜索** → 本仓库 GitHub 搜索功能
 

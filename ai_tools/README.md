@@ -9,16 +9,26 @@
 ### 📖 快速开始
 
 **新用户推荐阅读顺序**：
-1. [使用指南](./ai_workflow_config.md) - 了解如何使用AI工具
-2. [配置详情](./AI_TOOLS_SETUP.md) - 了解技术实现
+1. [快速命令](./QUICK_COMMANDS.md) - 快速调用常用工具
+2. [使用指南](./ai_workflow_config.md) - 了解如何使用AI工具
+3. [配置详情](./AI_TOOLS_SETUP.md) - 了解技术实现
 
 ### 📋 文档列表
 
 | 文档 | 说明 | 目标读者 |
 |------|------|---------|
 | [**ai_workflow_config.md**](./ai_workflow_config.md) | 使用指南：工作流、使用技巧、FAQ | 👥 日常使用者 |
+| [**model_division.md**](./model_division.md) | 模型分工：多模型协同、成本优化 | 👥 效率优化者 |
+| [**cheap_llm_config.md**](./cheap_llm_config.md) | Cheap LLM配置：低成本模型使用指南 | 💰 成本优化者 |
+| [**literature_card_generator.md**](./literature_card_generator.md) | 文献卡片生成：PDF自动提取与卡片生成 | 📚 科研用户 |
 | [**AI_TOOLS_SETUP.md**](./AI_TOOLS_SETUP.md) | 技术配置：安装、配置、故障排查 | 🔧 配置维护者 |
 | [**mcp_config_example.json**](./mcp_config_example.json) | MCP配置示例 | 🔧 配置参考 |
+
+### 🛠️ 命令行工具
+
+| 工具 | 说明 | 快速开始 |
+|------|------|---------|
+| [**cheap-llm-cli.py**](./scripts/README_CHEAP_LLM_CLI.md) | Cheap LLM CLI：基于自定义提示词的批处理工具 | 💸 [快速开始](./scripts/QUICKSTART.md) |
 
 ---
 
@@ -32,19 +42,29 @@
 | **Gemini 2.5 Flash** | 🟢 就绪 | 知识查询、文献搜索、概念解释 |
 | **Codex (GPT-5.2)** | 🟢 就绪 | 代码审查、优化建议、实现方案 |
 | **Claude Haiku** | 🟢 可用 | 简单命令、格式转换、数据处理 |
+| **Cheap LLM (多模型)** | 🟢 就绪 | 重复性任务、批量处理、低成本操作 |
 
 ### 🔗 配置位置
 
 ```
-~/.claude.json                    # MCP全局配置
-~/.claude/mcp-servers/gemini/     # Gemini MCP服务器
-  ├── gemini-mcp-server.js
-  └── node_modules/
+~/.claude/
+├── AI_WORK_RULES.md             # 全局AI工作规则（适用所有项目）
+├── .claude.json                 # MCP配置
+└── mcp-servers/
+    ├── gemini/                  # Gemini MCP服务器
+    │   ├── gemini-mcp-server.js
+    │   └── node_modules/
+    └── cheap-llm/               # Cheap LLM MCP服务器（多模型）
+        ├── cheap-llm-mcp-server.js
+        ├── test-server.js
+        └── node_modules/
 ```
 
 ---
 
 ## 🚀 快速命令
+
+### MCP 工具调用（在 Claude 对话中）
 
 ```bash
 # 查看MCP服务器状态
@@ -55,6 +75,41 @@ claude mcp list
 mcp__gemini__gemini_query({ prompt: "测试" })
 # Codex
 mcp__codex__codex({ prompt: "测试" })
+# Cheap LLM（自动选择模型）
+mcp__cheap-llm__cheap_llm_query({ prompt: "你好" })  # 自动使用qwen-turbo
+mcp__cheap-llm__cheap_llm_query({ prompt: "Hello" }) # 自动使用gpt-5-nano
+# Cheap LLM（手动指定模型）
+mcp__cheap-llm__cheap_llm_query({ prompt: "测试", model: "gpt-4.1-nano" })
+```
+
+### CLI 工具（命令行直接使用）
+
+```bash
+# 进入脚本目录
+cd ~/learning-notes/ai_tools/scripts
+
+# 生成文献卡片（单个文件）
+python3 cheap-llm-cli.py process paper.pdf \
+  -t templates/literature_card.txt \
+  -o card.md
+
+# 批量处理文献
+python3 cheap-llm-cli.py batch papers/ cards/ \
+  -t templates/literature_card.txt
+
+# 提取知识卡片（JSON 格式）
+python3 cheap-llm-cli.py process document.txt \
+  -t templates/cards_extraction.txt \
+  --json \
+  -o cards.json
+
+# 翻译文档
+python3 cheap-llm-cli.py process doc.txt \
+  -t templates/translate_to_chinese.txt \
+  -o doc_zh.txt
+
+# 查看更多命令
+python3 cheap-llm-cli.py --help
 ```
 
 ---
@@ -72,6 +127,16 @@ mcp__codex__codex({ prompt: "测试" })
 ### 2026-01-12
 - ✅ 完成Codex MCP服务器配置
 - ✅ 完成Gemini MCP服务器配置（自定义实现）
+- ✅ 完成Cheap LLM MCP服务器配置（支持多模型自动切换）
+  - qwen-turbo：中文任务
+  - gpt-5-nano：英文任务
+  - gpt-4.1-nano：需要更高质量时
+- ✅ 创建 Cheap LLM CLI 工具（cheap-llm-cli.py）
+  - 基于自定义提示词模板的批处理工具
+  - 支持 PDF/TXT/MD 文件处理
+  - 支持 JSON 输出模式
+  - 提供 4 个预置模板（卡片提取、文献卡片、翻译、总结）
+  - 完整文档和快速开始指南
 - ✅ 测试通过所有工具
 - ✅ 文档结构化整理
 

@@ -9,6 +9,7 @@
 | 文档 | 描述 | 状态 |
 |------|------|------|
 | [学术说服力工具箱](academic_persuasion_toolkit.md) | 六大核心句式模板与技巧 | ✅ 已完成 |
+| [结果章节模板](result_section_template.md) | 结果部分四步结构与填空练习 | ✅ 已完成 |
 | [句式速查手册](sentence_patterns.md) | 按场景分类的快速查询表 | 📝 待创建 |
 | [论文结构模板](paper_structure.md) | 引言、方法、结果各部分框架 | 📝 待创建 |
 | [常见错误与修正](common_mistakes.md) | 写作问题诊断与改进 | 📝 待创建 |

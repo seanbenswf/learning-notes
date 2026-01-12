@@ -5,12 +5,13 @@
 *.exe
 *.dll
 *.dylib
+*.pdf
 
 # Executables
 build/
 dist/
 bin/
-
+papers/
 # Python
 __pycache__/
 *.pyc

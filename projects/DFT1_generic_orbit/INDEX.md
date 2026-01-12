@@ -40,6 +40,11 @@ grep -r "#dft1" ~/learning-notes --include="*.md"
 - [并行化策略](../../../cpp/parallelization.md#dft1)
 - [性能监控工具](../../../system/profiling_tools.md#dft1)
 
+## ✍️ 写作参考
+
+- 结果章节模板 → [../../writing/result_section_template.md](../../writing/result_section_template.md)
+- 说服力句式工具箱 → [../../writing/academic_persuasion_toolkit.md](../../writing/academic_persuasion_toolkit.md)
+
 ## 🔄 工作流程
 
 ### 1. 发现新技巧

@@ -1,0 +1,462 @@
+#!/usr/bin/env python3
+"""
+Cheap LLM CLI - 低成本模型批处理工具
+用途：文献卡片、翻译、改写、格式转换等脏活累活
+遵循上下文防火墙：主程序不读取内容，只负责调度
+"""
+
+import sys
+import os
+import json
+import argparse
+from pathlib import Path
+import requests
+
+# API 配置
+CHEAP_LLM_BASE_URL = "https://openkey.cloud/v1"
+CHEAP_LLM_API_KEY = os.getenv("OPENAI_API_KEY")
+
+# 模型配置
+MODELS = {
+    "qwen-turbo": {"name": "qwen-turbo", "temp": 0.7},
+    "gpt-5-nano": {"name": "gpt-5-nano", "temp": None},  # 只支持默认
+    "gpt-4.1-nano": {"name": "gpt-4.1-nano", "temp": 0.7},
+}
+
+# 任务模板
+TASK_TEMPLATES = {
+    "card": """请为以下学术文献生成标准的 Markdown 格式文献卡片。
+
+要求：
+1. 提取标题、作者、机构、发表信息
+2. 概括研究对象和核心概念
+3. 总结主要方法和结果
+4. 列出应用领域和关键文献
+5. 添加相关标签
+
+格式：使用 Markdown，包含以下章节：
+# 文献卡片：[标题]
+## 1. 基本信息
+## 2. 研究对象
+## 3. 核心概念
+## 4. 主要方法
+## 5. 主要结果
+## 6. 应用领域
+## 7. 关键文献引用
+## 8. 标签
+
+请直接输出完整的 Markdown 内容，不要额外解释。
+
+===文献内容===
+{content}""",
+
+    "translate_zh": """请将以下内容翻译成中文。要求：
+1. 准确传达原文意思
+2. 使用流畅的中文表达
+3. 保留专业术语的准确性
+4. 保持原文的格式结构
+
+请直接输出翻译结果，不要额外解释。
+
+===原文===
+{content}""",
+
+    "translate_en": """Please translate the following content into English. Requirements:
+1. Accurately convey the original meaning
+2. Use fluent English expressions
+3. Preserve the accuracy of technical terms
+4. Maintain the original format structure
+
+Please output the translation directly without additional explanations.
+
+===Original Text===
+{content}""",
+
+    "rewrite": """请改写以下内容，要求：
+1. 保持原文的核心意思不变
+2. 使用不同的表达方式
+3. 提升语言的流畅性和可读性
+4. 保持专业性和准确性
+
+请直接输出改写后的内容，不要额外解释。
+
+===原文===
+{content}""",
+
+    "summarize": """请总结以下内容，要求：
+1. 提取核心要点（3-5条）
+2. 保持准确性和完整性
+3. 使用简洁的语言
+4. 保留关键细节
+
+格式：
+## 核心要点
+- 要点1
+- 要点2
+...
+
+请直接输出总结，不要额外解释。
+
+===原文===
+{content}""",
+}
+
+
+def detect_language(text):
+    """检测文本语言"""
+    # 简单检测：包含中文字符则为中文
+    for char in text[:500]:
+        if '\u4e00' <= char <= '\u9fff':
+            return "zh"
+    return "en"
+
+
+def call_cheap_llm(prompt, model="auto"):
+    """调用 Cheap LLM API"""
+    if not CHEAP_LLM_API_KEY:
+        print("错误：OPENAI_API_KEY 环境变量未设置", file=sys.stderr)
+        sys.exit(1)
+
+    # 自动选择模型
+    if model == "auto":
+        lang = detect_language(prompt)
+        model = "qwen-turbo" if lang == "zh" else "gpt-5-nano"
+
+    if model not in MODELS:
+        print(f"错误：未知模型 {model}，可用模型：{list(MODELS.keys())}", file=sys.stderr)
+        sys.exit(1)
+
+    model_config = MODELS[model]
+
+    # 构建请求
+    payload = {
+        "model": model_config["name"],
+        "messages": [{"role": "user", "content": prompt}],
+    }
+
+    if model_config["temp"] is not None:
+        payload["temperature"] = model_config["temp"]
+
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {CHEAP_LLM_API_KEY}"
+    }
+
+    try:
+        response = requests.post(
+            f"{CHEAP_LLM_BASE_URL}/chat/completions",
+            json=payload,
+            headers=headers,
+            timeout=60
+        )
+        response.raise_for_status()
+        result = response.json()
+        return result["choices"][0]["message"]["content"]
+    except requests.exceptions.RequestException as e:
+        print(f"API 调用失败：{e}", file=sys.stderr)
+        if hasattr(e, 'response') and e.response is not None:
+            print(f"响应内容：{e.response.text}", file=sys.stderr)
+        sys.exit(1)
+
+
+def read_file_content(file_path, max_chars=30000):
+    """读取文件内容（支持 txt, md, pdf）"""
+    file_path = Path(file_path)
+
+    if not file_path.exists():
+        print(f"错误：文件不存在 {file_path}", file=sys.stderr)
+        sys.exit(1)
+
+    if file_path.suffix.lower() == '.pdf':
+        # PDF 提取
+        try:
+            import PyPDF2
+            with open(file_path, 'rb') as f:
+                reader = PyPDF2.PdfReader(f)
+                text = "".join(page.extract_text() + "\n" for page in reader.pages)
+                print(f"✓ PDF 提取：{len(reader.pages)} 页", file=sys.stderr)
+                return text[:max_chars]
+        except ImportError:
+            print("错误：需要安装 PyPDF2", file=sys.stderr)
+            print("运行：python3 -m pip install --user PyPDF2", file=sys.stderr)
+            sys.exit(1)
+        except Exception as e:
+            print(f"PDF 提取失败：{e}", file=sys.stderr)
+            sys.exit(1)
+    else:
+        # 文本文件
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+                return content[:max_chars]
+        except Exception as e:
+            print(f"文件读取失败：{e}", file=sys.stderr)
+            sys.exit(1)
+
+
+def cmd_card(args):
+    """生成文献卡片"""
+    content = read_file_content(args.file)
+    prompt = TASK_TEMPLATES["card"].format(content=content)
+
+    print(f"→ 生成文献卡片：{args.file}", file=sys.stderr)
+    print(f"→ 使用模型：{args.model}", file=sys.stderr)
+
+    result = call_cheap_llm(prompt, model=args.model)
+
+    if args.output:
+        with open(args.output, 'w', encoding='utf-8') as f:
+            f.write(result)
+        print(f"✓ 卡片已保存：{args.output}", file=sys.stderr)
+    else:
+        print(result)
+
+
+def cmd_translate(args):
+    """翻译文档"""
+    content = read_file_content(args.file)
+
+    # 自动检测翻译方向
+    if args.to == "auto":
+        lang = detect_language(content)
+        target = "en" if lang == "zh" else "zh"
+    else:
+        target = args.to
+
+    template_key = f"translate_{target}"
+    if template_key not in TASK_TEMPLATES:
+        print(f"错误：不支持的目标语言 {target}", file=sys.stderr)
+        sys.exit(1)
+
+    prompt = TASK_TEMPLATES[template_key].format(content=content)
+
+    print(f"→ 翻译：{args.file} → {target}", file=sys.stderr)
+    print(f"→ 使用模型：{args.model}", file=sys.stderr)
+
+    result = call_cheap_llm(prompt, model=args.model)
+
+    if args.output:
+        with open(args.output, 'w', encoding='utf-8') as f:
+            f.write(result)
+        print(f"✓ 翻译已保存：{args.output}", file=sys.stderr)
+    else:
+        print(result)
+
+
+def cmd_rewrite(args):
+    """改写文本"""
+    content = read_file_content(args.file)
+    prompt = TASK_TEMPLATES["rewrite"].format(content=content)
+
+    print(f"→ 改写：{args.file}", file=sys.stderr)
+    print(f"→ 使用模型：{args.model}", file=sys.stderr)
+
+    result = call_cheap_llm(prompt, model=args.model)
+
+    if args.output:
+        with open(args.output, 'w', encoding='utf-8') as f:
+            f.write(result)
+        print(f"✓ 改写已保存：{args.output}", file=sys.stderr)
+    else:
+        print(result)
+
+
+def cmd_summarize(args):
+    """总结文档"""
+    content = read_file_content(args.file)
+    prompt = TASK_TEMPLATES["summarize"].format(content=content)
+
+    print(f"→ 总结：{args.file}", file=sys.stderr)
+    print(f"→ 使用模型：{args.model}", file=sys.stderr)
+
+    result = call_cheap_llm(prompt, model=args.model)
+
+    if args.output:
+        with open(args.output, 'w', encoding='utf-8') as f:
+            f.write(result)
+        print(f"✓ 总结已保存：{args.output}", file=sys.stderr)
+    else:
+        print(result)
+
+
+def cmd_custom(args):
+    """自定义任务"""
+    content = read_file_content(args.file)
+
+    # 读取自定义 prompt
+    if args.prompt_file:
+        with open(args.prompt_file, 'r', encoding='utf-8') as f:
+            prompt_template = f.read()
+        prompt = prompt_template.format(content=content)
+    else:
+        prompt = f"{args.prompt}\n\n===内容===\n{content}"
+
+    print(f"→ 自定义任务：{args.file}", file=sys.stderr)
+    print(f"→ 使用模型：{args.model}", file=sys.stderr)
+
+    result = call_cheap_llm(prompt, model=args.model)
+
+    if args.output:
+        with open(args.output, 'w', encoding='utf-8') as f:
+            f.write(result)
+        print(f"✓ 结果已保存：{args.output}", file=sys.stderr)
+    else:
+        print(result)
+
+
+def cmd_batch(args):
+    """批量处理"""
+    input_dir = Path(args.input_dir)
+    output_dir = Path(args.output_dir)
+
+    if not input_dir.exists():
+        print(f"错误：输入目录不存在 {input_dir}", file=sys.stderr)
+        sys.exit(1)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    # 查找所有文件
+    patterns = ['*.txt', '*.md', '*.pdf']
+    files = []
+    for pattern in patterns:
+        files.extend(input_dir.glob(pattern))
+
+    if not files:
+        print(f"警告：未找到任何文件", file=sys.stderr)
+        return
+
+    print(f"=== 批量处理 ({len(files)} 个文件) ===\n", file=sys.stderr)
+
+    success = 0
+    failed = 0
+
+    for file_path in files:
+        output_path = output_dir / f"{file_path.stem}_output{file_path.suffix}"
+
+        # 跳过已存在的文件
+        if output_path.exists() and not args.force:
+            print(f"⊘ 跳过：{file_path.name}", file=sys.stderr)
+            continue
+
+        print(f"→ 处理：{file_path.name}", file=sys.stderr)
+
+        try:
+            content = read_file_content(file_path)
+
+            # 根据任务类型选择 prompt
+            if args.task == "translate":
+                target = "en" if detect_language(content) == "zh" else "zh"
+                prompt = TASK_TEMPLATES[f"translate_{target}"].format(content=content)
+            elif args.task in TASK_TEMPLATES:
+                prompt = TASK_TEMPLATES[args.task].format(content=content)
+            else:
+                print(f"  ✗ 未知任务类型：{args.task}", file=sys.stderr)
+                failed += 1
+                continue
+
+            result = call_cheap_llm(prompt, model=args.model)
+
+            with open(output_path, 'w', encoding='utf-8') as f:
+                f.write(result)
+
+            print(f"  ✓ 完成：{output_path.name}", file=sys.stderr)
+            success += 1
+
+        except Exception as e:
+            print(f"  ✗ 失败：{e}", file=sys.stderr)
+            failed += 1
+
+    print(f"\n=== 批量处理完成 ===", file=sys.stderr)
+    print(f"成功：{success} 个", file=sys.stderr)
+    print(f"失败：{failed} 个", file=sys.stderr)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Cheap LLM CLI - 低成本批处理工具",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+示例：
+  # 生成文献卡片
+  cheap-llm card paper.pdf -o card.md
+
+  # 翻译文档
+  cheap-llm translate document.txt -o translated.txt
+
+  # 改写文本
+  cheap-llm rewrite article.md -o rewritten.md
+
+  # 自定义任务
+  cheap-llm custom file.txt --prompt "请提取关键词" -o keywords.txt
+
+  # 批量翻译
+  cheap-llm batch docs/ translated/ translate
+
+可用模型：qwen-turbo (中文), gpt-5-nano (英文), gpt-4.1-nano (高质量)
+        """
+    )
+
+    parser.add_argument('--model', '-m', default='auto',
+                       choices=['auto', 'qwen-turbo', 'gpt-5-nano', 'gpt-4.1-nano'],
+                       help='指定模型（默认：auto）')
+
+    subparsers = parser.add_subparsers(dest='command', help='子命令')
+
+    # card 子命令
+    card_parser = subparsers.add_parser('card', help='生成文献卡片')
+    card_parser.add_argument('file', help='输入文件（PDF/TXT/MD）')
+    card_parser.add_argument('-o', '--output', help='输出文件（默认：stdout）')
+
+    # translate 子命令
+    translate_parser = subparsers.add_parser('translate', help='翻译文档')
+    translate_parser.add_argument('file', help='输入文件')
+    translate_parser.add_argument('--to', default='auto', choices=['auto', 'zh', 'en'],
+                                 help='目标语言（默认：auto）')
+    translate_parser.add_argument('-o', '--output', help='输出文件（默认：stdout）')
+
+    # rewrite 子命令
+    rewrite_parser = subparsers.add_parser('rewrite', help='改写文本')
+    rewrite_parser.add_argument('file', help='输入文件')
+    rewrite_parser.add_argument('-o', '--output', help='输出文件（默认：stdout）')
+
+    # summarize 子命令
+    summarize_parser = subparsers.add_parser('summarize', help='总结文档')
+    summarize_parser.add_argument('file', help='输入文件')
+    summarize_parser.add_argument('-o', '--output', help='输出文件（默认：stdout）')
+
+    # custom 子命令
+    custom_parser = subparsers.add_parser('custom', help='自定义任务')
+    custom_parser.add_argument('file', help='输入文件')
+    custom_parser.add_argument('--prompt', help='自定义 prompt')
+    custom_parser.add_argument('--prompt-file', help='从文件读取 prompt 模板')
+    custom_parser.add_argument('-o', '--output', help='输出文件（默认：stdout）')
+
+    # batch 子命令
+    batch_parser = subparsers.add_parser('batch', help='批量处理')
+    batch_parser.add_argument('input_dir', help='输入目录')
+    batch_parser.add_argument('output_dir', help='输出目录')
+    batch_parser.add_argument('task', choices=['card', 'translate', 'rewrite', 'summarize'],
+                             help='任务类型')
+    batch_parser.add_argument('--force', action='store_true', help='覆盖已存在的文件')
+
+    args = parser.parse_args()
+
+    if not args.command:
+        parser.print_help()
+        sys.exit(1)
+
+    # 路由到对应的命令处理函数
+    cmd_map = {
+        'card': cmd_card,
+        'translate': cmd_translate,
+        'rewrite': cmd_rewrite,
+        'summarize': cmd_summarize,
+        'custom': cmd_custom,
+        'batch': cmd_batch,
+    }
+
+    cmd_map[args.command](args)
+
+
+if __name__ == '__main__':
+    main()

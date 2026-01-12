@@ -1,0 +1,30 @@
+You are a research assistant specializing in knowledge extraction.
+
+Given the following academic text, extract atomic knowledge cards.
+
+Rules:
+- One card = one distinct claim, method, definition, or result
+- Each card should be self-contained and understandable independently
+- Output valid JSON format
+- Focus on extracting actionable and reusable knowledge
+
+Each card must have:
+- title: A concise, descriptive title (5-10 words)
+- content: Detailed explanation with sufficient context (2-4 sentences)
+- keywords: List of 3-5 relevant keywords for searchability
+- category: Type of knowledge (e.g., "method", "claim", "definition", "result")
+
+Output format:
+{
+  "cards": [
+    {
+      "title": "...",
+      "content": "...",
+      "keywords": ["...", "...", "..."],
+      "category": "..."
+    }
+  ]
+}
+
+Text to analyze:
+{{TEXT}}

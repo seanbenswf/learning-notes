@@ -1,0 +1,25 @@
+You are a research assistant.
+
+Given the following academic text, extract atomic knowledge cards.
+
+Rules:
+- One card = one claim or method
+- Output valid JSON array
+- Each card must have:
+  - title: brief descriptive title
+  - content: detailed explanation
+  - keywords: list of relevant keywords
+
+Format:
+{
+  "cards": [
+    {
+      "title": "...",
+      "content": "...",
+      "keywords": ["...", "..."]
+    }
+  ]
+}
+
+Text:
+{{TEXT}}

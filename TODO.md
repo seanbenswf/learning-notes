@@ -14,20 +14,21 @@
 - **状态**: 进行中
 - **本周重点**: Compression Matrix 索引分析、65 长案例复现
 - **详细任务**: → [projects/legendre_pair/todo.md](./projects/legendre_pair/todo.md)
-- **最新进展**: ✅ 完成 Theorem 3.4 分析 (2026-01-13)
+- **最新进展**: ✅ Theorem 3.4 分析、find_subgroup_n.py 重写归档 (2026-01-13)
 
 #### DFT1 Generic Orbit
 - **状态**: 优化完成，待文档整理
 - **待办**: 整理六项优化经验到学习笔记
 - **详细任务**: → [projects/DFT1_generic_orbit/](./projects/DFT1_generic_orbit/)
-- **最新进展**: ✅ DFTN_seq C++ 迁移完成，34.99x 加速 (2026-01-13)
+- **最新进展**: ✅ COMLPS Pipeline 文档化 (2026-01-13)
 
 ### ✍️ 科研写作
 
 - **状态**: 进行中
 - **本周目标**: 方法章节深化 → 结果章节攻克
 - **每日安排**: 90 分钟写作练习
-- **详细计划**: 见 TODO.md 原版或创建 `writing/plan.md`
+- **详细计划**: → [writing/plan.md](./writing/plan.md)
+- **最新进展**: ✅ 完成方法描述练习，能力评估：主动建造 ⭐⭐⭐⭐ (2026-01-13)
 
 ### 🛠️ 工具和环境
 
@@ -56,6 +57,8 @@
 - ✅ 论文分析工作流文档化（AI Tools）
 - ✅ 项目管理结构化（创建 todo/plan/notes/logs 系统）
 - ✅ AI 工具箱迁移指南
+- ✅ 科研写作训练计划与方法描述练习（Writing）
+- ✅ 代码进展归档（COMLPS Pipeline、find_subgroup_n.py）
 
 详细日志: → [logs/2026-01-13.md](./logs/2026-01-13.md)
 

@@ -1,0 +1,19 @@
+Each charm bracelet class typically contains a large number of equivalent sequences. For instance, the total number of binary sequences with length $32$ of weight $16$ is $\binom{31}{16} = 300,540,195$, whereas the number of distinct charm-bracelet classes is only $323,396$. Consequently, a search method that ignores charm bracelet classes will repeatedly explore equivalent sequences, resulting in substantial redundancy. This observation motivates us to conduct the search at the level of equivalence classes. Our approach, named partial sequence filling, treats the search of a sequence as a step-by-step filling process with incomplete sequence. Formally, the incomplete sequence is defined by \emph{partial sequence}. 
+\begin{definition}[Partial Sequence]
+  Let $U = [u_0, \dots, u_{l-1}] \in \mathbb{R}^{l}$ be a sequence of length $l$. A \emph{partial sequence} $U_{*}$ is obtained by replacing some entries of $U$ with the symbol $ * $, i.e., $$U_{*} \in (\mathbb{R} \cup \{*\})^{l}.$$
+  Replacing each $*$ in $U_{*}$ with an element of $ \mathbb{R} $ gives a \emph{complete sequence} over $\mathbb{R}$.
+
+  The \emph{support set} of $U_*$ is
+$$\supp(U_*) = \{ i \in \{0,1,\dots,l-1\} \mid U_*[i] \neq * \}.$$
+In other words, $\supp(U_*)$ is the set of indices where the sequence is already filled.
+
+\end{definition}
+
+Intuitively, a partial sequence $U_*$ is like a jigsaw puzzle with some pieces already placed and others missing, and the support set is the place that the piece has placed. For example, $U_* = [1,-1, *, *]$ is a partial sequence with $\supp(U_{*}) = \{0,1\}$. The equivalent relation of partial sequence is inherited by the complete sequences. To be specific, if two complete sequences $U$ and $V$ are in the same charm bracelet class, then there exist $t \in \mathbb{Z}_{l}$ and $s \in \mathbb{Z}_{l}^{*}$ such that  $V = c_{t}(d_{s}(U)) $. Consider a partial sequence $U_{*}$, obtained from $U$ by replacing some of its entries with $*$. Then $V_{*} = c_{t}(d_{s}(V_{*}))$ is also a partial sequence with $ U_{*} \simeq V_{*} $. Conversely, if two partial sequences $U_{*}$ and $V_{*}$ are equivalent, then for every complete sequence $U$ obtained by filling $*$ in $U_{*}$, there exists a complete sequence $V $ derived from $V_{*}$ with $ U \simeq V$. By this observation, we give the following proposition without proof.
+
+Let $\mathcal{C}(U_{*})$ denote the set of charm bracelet classes of all complete sequences obtained by replacing each $*$ in $U_{*}$ with an element of $\mathbb{R}$, 
+
+\begin{proposition}
+  \label{prop:partial}
+  Let two partial sequences $U_{*}$ and $V_{*}$ be equivalent. Then $$ \mathcal{C}(U_{*}) = \mathcal{C}(V_{*}). $$
+\end{proposition}

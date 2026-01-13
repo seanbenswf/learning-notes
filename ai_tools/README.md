@@ -21,7 +21,12 @@
 | [**model_division.md**](./model_division.md) | 模型分工：多模型协同、成本优化 | 👥 效率优化者 |
 | [**cheap_llm_config.md**](./cheap_llm_config.md) | Cheap LLM配置：低成本模型使用指南 | 💰 成本优化者 |
 | [**literature_card_generator.md**](./literature_card_generator.md) | 文献卡片生成：PDF自动提取与卡片生成 | 📚 科研用户 |
+| [**paper_analysis_workflow.md**](./paper_analysis_workflow.md) | 学术论文分析：深度理解定理、证明、算法 | 📚 科研用户 |
+| [**paper_search_principles.md**](./paper_search_principles.md) | 论文搜索原则：防止LLM幻觉的文献检索规则 | 📚 科研用户 |
+| [**paper_search_workflow.md**](./paper_search_workflow.md) | 文献搜索工作流：工程化实现方案与工具链 | 📚 科研用户 |
+| [**paper_rename_workflow.md**](./paper_rename_workflow.md) | 文献批量重命名：使用Cheap LLM统一命名格式 | 📚 科研用户 |
 | [**AI_TOOLS_SETUP.md**](./AI_TOOLS_SETUP.md) | 技术配置：安装、配置、故障排查 | 🔧 配置维护者 |
+| [**MIGRATION_GUIDE.md**](./MIGRATION_GUIDE.md) | 迁移指南：如何将工具箱迁移到新环境 | 🚀 迁移部署者 |
 | [**mcp_config_example.json**](./mcp_config_example.json) | MCP配置示例 | 🔧 配置参考 |
 
 ### 🛠️ 命令行工具

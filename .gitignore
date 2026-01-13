@@ -76,3 +76,6 @@ package-lock.json
 # MCP Server files (should be in ~/.claude/mcp-servers/)
 *-mcp-server.js
 test-*.js
+
+#private
+/private/

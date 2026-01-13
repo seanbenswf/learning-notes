@@ -31,6 +31,7 @@
 ## ⚡ 快速参考
 
 - **常用命令速查** → [QUICK_REFERENCE.md](QUICK_REFERENCE.md)
+- **任务和日志管理** → [TODO.md](TODO.md) + [DAILY_LOG.md](DAILY_LOG.md)
 - **AI 开发工具** → [ai_tools/](ai_tools/) - Claude Code + Codex + Gemini 协同配置
 - **DFT1 项目索引** → [projects/DFT1_generic_orbit/INDEX.md](projects/DFT1_generic_orbit/INDEX.md)
 - **全文搜索** → 本仓库 GitHub 搜索功能
@@ -53,6 +54,39 @@ DFT1_generic_orbit (主项目仓库)
 - 🔍 便于知识检索
 - 📌 项目经验复用
 - 🚀 加速类似项目开发
+
+## 📋 任务和日志管理
+
+### 系统结构
+
+```
+learning-notes/
+├── TODO.md              # 高层次任务概览
+├── DAILY_LOG.md         # 日志索引
+├── logs/                # 全局日志（按天）
+│   └── YYYY-MM-DD.md
+└── projects/
+    └── [项目名]/
+        ├── todo.md      # 项目详细任务
+        ├── plan.md      # 研究计划
+        ├── notes.md     # 研究笔记
+        └── logs/        # 项目日志（按天）
+```
+
+### 使用方法
+
+**查看任务**：
+- 主 TODO → 高层次概览，链接到项目详细任务
+- 项目 todo.md → 具体任务列表
+
+**记录工作**：
+- 每日结束时创建 `logs/YYYY-MM-DD.md`
+- 项目特定工作记录在 `projects/[项目名]/logs/`
+
+**链接关系**：
+- 主 TODO ↔ 项目 TODO（避免重复细节）
+- 日志 → TODO（记录完成的任务）
+- 笔记 → 日志（技术发现）
 
 ## 📝 笔记模板
 

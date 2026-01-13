@@ -55,6 +55,51 @@ cat * | split -l 100 -d -a 3 - split/prefix_
 # -: 从标准输入读取
 # split/prefix_: 输出目录和文件前缀
 
+# Heredoc (多行文本输入) #heredoc #cat-eof
+# 基本语法：cat << 'EOF' ... EOF
+# 用于创建多行文本、配置文件、脚本等
+
+# 写入文件（最常用）
+cat > output.txt << 'EOF'
+第一行内容
+第二行内容
+变量 $VAR 不会被展开（因为用了引号）
+EOF
+
+# 追加到文件
+cat >> output.txt << 'EOF'
+追加的内容
+EOF
+
+# 不使用引号（变量会被展开）
+NAME="Alice"
+cat > greeting.txt << EOF
+Hello, $NAME!
+当前目录: $(pwd)
+EOF
+
+# 传递给命令
+ssh user@host << 'EOF'
+cd /path/to/dir
+./script.sh
+EOF
+
+# 常见错误和注意事项
+# ❌ 错误：EOF 前有空格或制表符
+cat > file.txt << 'EOF'
+  content
+  EOF    # 这个 EOF 不会被识别（前面有空格）
+
+# ✅ 正确：EOF 必须顶格写
+cat > file.txt << 'EOF'
+  content
+EOF
+
+# 使用 <<- 可以忽略前导制表符（tab）
+cat > file.txt <<- 'EOF'
+	content with tabs
+	EOF    # 这样可以，因为用了 <<-
+
 # 批量操作
 for f in *.txt; do echo "Processing $f"; done
 find . -name "*.log" -type f -exec rm {} \;

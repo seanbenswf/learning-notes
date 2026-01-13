@@ -1,0 +1,365 @@
+# 文献搜索工程化流程设计
+
+> 基于"论文搜索原则.md"的工程化实现方案
+
+**当前状态**: v2.0 - 多数据库版本已完成 ✅
+**最后更新**: 2026-01-13
+
+## 实现状态
+
+| 功能 | 状态 | 说明 |
+|------|------|------|
+| arXiv 搜索 | ✅ 已完成 | `ai_tools/scripts/paper-search-cli-v2.py` - 已测试 |
+| Semantic Scholar | ⚠️ 部分可用 | `ai_tools/scripts/paper-search-cli-v2.py` - 工具正常，API 有速率限制 |
+| CrossRef API | ✅ 已完成 | `ai_tools/scripts/paper-search-cli-v2.py` - 已测试 |
+| zbMATH API | 🔧 需要修复 | `ai_tools/scripts/paper-search-cli-v2.py` - API 端点错误 (405) |
+| 工作流示例 | ✅ 已完成 | `ai_tools/scripts/search_and_process_papers.sh` |
+| 验证去重工具 | 📋 计划中 | 未来扩展 |
+
+---
+
+## 核心原则
+
+**文献检索 = 数据工程问题**
+**文献理解 = LLM 问题**
+
+LLM 只能"解释"文献，不能"发现"文献。
+
+---
+
+## 三段式流程架构
+
+```
+(1) 文献检索（非 LLM）
+    ↓
+(2) 真实性校验（程序）
+    ↓
+(3) LLM 阅读/总结（Claude / Cheap LLM）
+```
+
+**LLM 只出现在第 (3) 步。**
+
+---
+
+## 实现方案
+
+### 方案 A：关键词生成 + API 搜索（推荐）
+
+#### 步骤 1：生成搜索关键词（Gemini）
+
+**输入**：研究主题
+**输出**：结构化搜索查询
+
+```json
+{
+  "arxiv_queries": [
+    {
+      "query": "Legendre pairs Hadamard matrices",
+      "category": "math.CO"
+    },
+    {
+      "query": "quaternary Legendre pairs",
+      "category": "cs.IT"
+    }
+  ],
+  "semantic_scholar_queries": [
+    "cyclic Legendre pairs construction",
+    "Golay pairs complementary sequences"
+  ],
+  "author_names": [
+    "Ilias Kotsireas",
+    "Jonathan Jedwab",
+    "Dragomir Đoković"
+  ]
+}
+```
+
+**Prompt 模板**：
+```
+Generate search queries for academic paper databases.
+
+Topic: {研究主题}
+Exclude: {已有文献列表}
+
+Output JSON with:
+- arxiv_queries: [{query, category}]
+- semantic_scholar_queries: [strings]
+- author_names: [strings]
+
+Do NOT generate paper titles or references.
+Only generate search queries.
+```
+
+#### 步骤 2：API 搜索（Python 脚本）
+
+**工具**：`paper-search-cli-v2.py`
+
+```bash
+# 1. 搜索 arXiv（预印本）
+python paper-search-cli-v2.py arxiv \
+  --query "Legendre pairs" \
+  --category "math.CO" \
+  --max-results 50 \
+  --output papers_arxiv.json
+
+# 2. 搜索 Semantic Scholar（综合数据库）
+python paper-search-cli-v2.py semantic-scholar \
+  --query "quaternary Legendre pairs" \
+  --fields "title,authors,year,doi,arxivId,url" \
+  --year-range "2000-2026" \
+  --output papers_ss.json
+
+# 3. 搜索 CrossRef（期刊论文）
+python paper-search-cli-v2.py crossref \
+  --query "Legendre pairs Hadamard" \
+  --filter "type:journal-article,from-pub-date:2000" \
+  --output papers_crossref.json
+
+# 4. 搜索 zbMATH（数学专业）
+python paper-search-cli-v2.py zbmath \
+  --query "Legendre pairs" \
+  --classification "05B20" \
+  --output papers_zbmath.json
+
+# 5. 按作者搜索（跨数据库）
+python paper-search-cli-v2.py author \
+  --name "Ilias Kotsireas" \
+  --keywords "Legendre" \
+  --databases "arxiv,semantic-scholar,crossref" \
+  --output papers_author.json
+
+# 6. 合并所有结果
+python paper-search-cli-v2.py merge \
+  papers_arxiv.json \
+  papers_ss.json \
+  papers_crossref.json \
+  papers_zbmath.json \
+  --output papers_all.json
+```
+
+**输出格式**（必须包含可验证字段）：
+```json
+{
+  "papers": [
+    {
+      "title": "...",
+      "authors": ["..."],
+      "year": 2024,
+      "arxiv_id": "2408.08472",
+      "doi": "10.1007/s10623-024-01234-5",
+      "url": "https://arxiv.org/abs/2408.08472",
+      "pdf_url": "https://arxiv.org/pdf/2408.08472",
+      "abstract": "...",
+      "source": "arxiv"
+    }
+  ]
+}
+```
+
+#### 步骤 3：验证和去重（Python 脚本）
+
+**工具**：`paper-verify-cli.py`
+
+```bash
+# 验证文献真实性
+python paper-verify-cli.py \
+  --input papers_raw.json \
+  --existing existing_papers.json \
+  --output papers_verified.json
+```
+
+**验证规则**：
+- 必须有至少一个可验证标识符：`arxiv_id` / `doi` / `url`
+- 自动去重（基于 DOI / arXiv ID）
+- 排除已有文献
+- 标记可下载性（PDF URL 是否可访问）
+
+#### 步骤 4：LLM 总结（Claude / Cheap LLM）
+
+**输入**：`papers_verified.json`
+**输出**：文献卡片
+
+```bash
+# 使用 Cheap LLM 批量生成卡片
+cheap-llm-cli.py batch \
+  papers_verified/ \
+  cards_output/ \
+  -t template_paper_card.txt \
+  --json
+```
+
+**Prompt 约束**：
+```
+These papers are verified and real.
+You may summarize them.
+Do NOT invent new references.
+Do NOT add papers not in the input.
+```
+
+---
+
+## 工具实现清单
+
+### 1. `paper-search-cli.py`
+
+**功能**：
+- arXiv API 搜索（预印本）
+- Semantic Scholar API 搜索（综合，免费）
+- CrossRef API 搜索（期刊论文，DOI 查询）
+- DBLP 搜索（计算机科学）
+- zbMATH API 搜索（数学文献）
+- 按作者搜索（跨数据库）
+
+**数据库覆盖范围**：
+
+| 数据库 | 覆盖领域 | API 状态 | 优先级 |
+|--------|---------|---------|--------|
+| **arXiv** | 预印本（数学、物理、CS） | ✅ 免费 | 高 |
+| **Semantic Scholar** | 综合（跨学科） | ✅ 免费 | 高 |
+| **CrossRef** | 期刊论文（DOI 注册） | ✅ 免费 | 高 |
+| **zbMATH** | 数学专业文献 | ✅ 部分免费 | 中 |
+| **DBLP** | 计算机科学 | ✅ 免费 | 中 |
+| **Google Scholar** | 最全面 | ❌ 无官方 API | 低 |
+| **MathSciNet** | 数学评论 | ⚠️ 需订阅 | 低 |
+
+**依赖**：
+```bash
+pip install arxiv semanticscholar requests pybtex
+```
+
+### 2. `paper-verify-cli.py`
+
+**功能**：
+- 验证 DOI / arXiv ID 真实性
+- 去重
+- 排除已有文献
+- 检查 PDF 可下载性
+
+### 3. `paper-download-cli.py`
+
+**功能**：
+- 批量下载 PDF（arXiv / 开放获取）
+- 自动重命名（作者_年份_关键词.pdf）
+- 跳过需要订阅的文献
+
+---
+
+## 系统级约束
+
+### Claude 主控 Prompt 添加
+
+```
+You must never trust bibliographic information
+generated by another LLM unless it contains
+a verifiable identifier (DOI / arXiv ID / URL).
+
+When searching for papers:
+1. Use Gemini ONLY to generate search queries
+2. Use Python scripts to call real APIs
+3. Only summarize papers from verified JSON files
+```
+
+### Gemini 调用约束
+
+```
+Generate search queries for arXiv.
+
+Output JSON:
+[
+  {
+    "query": "...",
+    "category": "math.CO"
+  }
+]
+
+Do NOT generate paper titles.
+Do NOT generate DOIs.
+Do NOT generate author lists.
+```
+
+---
+
+## 防止级联幻觉
+
+**问题**：
+```
+Gemini 编造
+→ Claude 当真
+→ Cheap LLM 再加工
+→ 看起来"越来越真"
+```
+
+**解决方案**：
+1. Gemini 只生成查询，不生成文献
+2. 所有文献必须来自 API
+3. 验证脚本过滤无标识符的条目
+4. Claude 只读取 `papers_verified.json`
+
+---
+
+## 完整工作流示例
+
+```bash
+# 1. 生成搜索查询（Gemini）
+gemini-query "Generate arXiv search queries for Legendre pairs research" \
+  > queries.json
+
+# 2. 搜索文献（API）
+python paper-search-cli-v2.py arxiv --queries queries.json \
+  > papers_raw.json
+
+# 3. 验证和去重
+python paper-verify-cli.py \
+  --input papers_raw.json \
+  --existing existing_papers.json \
+  --output papers_verified.json
+
+# 4. 下载 PDF
+python paper-download-cli.py \
+  --input papers_verified.json \
+  --output-dir papers/articles/
+
+# 5. 生成文献卡片（Cheap LLM）
+cheap-llm-cli.py batch \
+  papers_verified/ \
+  cards_output/ \
+  -t template_paper_card.txt
+
+# 6. 更新索引（Claude）
+claude "Update INDEX.md with papers from papers_verified.json"
+```
+
+---
+
+## 质量保证
+
+### 可验证性检查清单
+
+- [ ] 每篇文献都有 DOI / arXiv ID / URL
+- [ ] 所有标识符都经过 API 验证
+- [ ] 已排除与现有文献的重复
+- [ ] PDF 下载链接已测试
+- [ ] 文献卡片基于真实 PDF 生成
+
+### 幻觉率指标
+
+- **目标**：幻觉率 < 5%
+- **测量**：随机抽查 20 篇文献，验证 DOI 可访问性
+- **当前方案预期**：幻觉率 < 2%（因为所有文献来自 API）
+
+---
+
+## 下一步实现优先级
+
+1. **立即实现**：`paper-search-cli.py`（arXiv API）
+2. **次要**：`paper-verify-cli.py`（验证和去重）
+3. **可选**：Semantic Scholar API 集成
+4. **优化**：自动下载和重命名
+
+---
+
+## 参考资源
+
+- arXiv API: https://arxiv.org/help/api
+- Semantic Scholar API: https://api.semanticscholar.org/
+- CrossRef API: https://www.crossref.org/documentation/retrieve-metadata/rest-api/

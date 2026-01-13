@@ -1,204 +1,91 @@
 # 📋 待办事项总览
 
-> **自动生成提示**：本文件由 AI 从 DAILY_LOG.md 提取并组织，每次请求时会自动更新
+> 高层次任务管理，详细任务见各项目 todo.md
 
-**最后更新**: 2026-01-12
-**数据来源**: [DAILY_LOG.md](DAILY_LOG.md)
+**最后更新**: 2026-01-13
 
 ---
 
 ## 🎯 当前活跃任务
 
-### 高优先级
+### 🔬 研究项目
 
-#### DFTN_seq C++ 迁移 #dft1 #cpp
+#### Legendre Pair 研究
+- **状态**: 进行中
+- **本周重点**: Compression Matrix 索引分析、65 长案例复现
+- **详细任务**: → [projects/legendre_pair/todo.md](./projects/legendre_pair/todo.md)
+- **最新进展**: ✅ 完成 Theorem 3.4 分析 (2026-01-13)
 
-- **状态**: 近完成 (95%)
-- **截止日期**: 2026-01-15
-- **子任务**:
-  - [X]  完成代码编写（450 行，FFTW3 + JSON）
-  - [X]  修复编译警告（std::move）
-  - [X]  编译测试并验证正确性（输出集合一致）
-  - [X]  集成到 DFTN_new.sh 流水线
-  - [ ]  性能基准测试（vs Python）记录提速比
-- **相关笔记**: [projects/DFT1_generic_orbit/dftn_seq_cpp.md]
-- **备注**: 已完成迁移并验证，Python与C++输出一致
+#### DFT1 Generic Orbit
+- **状态**: 优化完成，待文档整理
+- **待办**: 整理六项优化经验到学习笔记
+- **详细任务**: → [projects/DFT1_generic_orbit/](./projects/DFT1_generic_orbit/)
+- **最新进展**: ✅ DFTN_seq C++ 迁移完成，34.99x 加速 (2026-01-13)
 
-#### DFT1 性能优化完成 #dft1 #cpp #optimization
-
-- **状态**: ✅ 已完成
-- **完成日期**: 2026-01-12
-- **优化成果**:
-  - [X]  FFTW计划与缓冲复用（稳定提速）
-  - [X]  减少叶子节点临时对象与分支
-  - [X]  DFT映射由字符串查表改为数组直访
-  - [X]  输入行索引解析加速
-  - [X]  unique permutations改为流式生成（降低内存）
-- **相关文档**: [今日DFT项目进度.md]
-- **待归档**: 需整理优化经验到学习笔记
-
-### 中优先级
-
-#### 填充学习笔记示例 #learning-notes #documentation
-
-- **状态**: 计划中
-- **子任务**:
-  - [ ]  cpp/performance.md - C++ 性能优化技巧
-  - [ ]  cpp/numerical_computing.md - FFT、FFTW 使用
-  - [ ]  shell/git_workflow.md - Git 日常工作流
-  - [ ]  projects/DFT1_generic_orbit/optimization.md - 整理DFT1六项优化经验（基于今日DFT项目进度.md）
-- **预计时间**: 每个文件 30-60 分钟
-- **优先**: optimization.md（趁热整理DFT1优化经验）
-
-#### 科研写作练习（本周重点：方法→结果章节过渡）#writing #practice
+### ✍️ 科研写作
 
 - **状态**: 进行中
-- **本周目标** (2026-01-13 至 01-19):
-  - [ ]  周一-周二：深化方法章节（算法描述/复杂度分析）
-  - [ ]  周三-周四：攻克结果章节（学习3篇顶级论文，提取模板）
-  - [ ]  周五：动手重写一个DFT实验结果小节
-  - [ ]  周末：整理模板 + 写300字复盘
-- **每日安排**:
-  - [ ]  每日 90 分钟写作（定位→选模→填充→打磨→质检）
-  - [ ]  使用"压缩矩阵"小节写作范式迁移到算法描述
-  - [ ]  掌握"数据→观察→解释→意义"结果展示链
-- **本周产出**:
-  - [ ]  1个优化后的算法描述段落
-  - [ ]  1个结果章节模板（存入 writing/result_section_template.md）
-  - [ ]  1个重写的实验结果小节
-  - [ ]  5份每日写作笔记
-  - [ ]  1份周末复盘（300字）
-- **上周成果**: ✅ 已掌握引言与方法章节写作范式，完成"压缩矩阵"小节重写
-- **预计时间**: 每周 10.5 小时（每日90分钟）
+- **本周目标**: 方法章节深化 → 结果章节攻克
+- **每日安排**: 90 分钟写作练习
+- **详细计划**: 见 TODO.md 原版或创建 `writing/plan.md`
 
-#### 开发环境配置 #productivity
+### 🛠️ 工具和环境
+
+#### AI 工具箱
+- **状态**: 基础完成
+- **最新**: ✅ 论文分析工作流、迁移指南 (2026-01-13)
+- **详细文档**: → [ai_tools/](./ai_tools/)
+
+#### 开发环境
+- **待配置**: shell alias, VS Code 工作区, 自动备份
+- **优先级**: 低
+
+---
+
+## 📚 学习笔记填充
 
 - **状态**: 计划中
-- **子任务**:
-  - [ ]  设置 shell alias (notes-dft1, notes-cpp, notes-edit)
-  - [ ]  配置 VS Code 多文件夹工作区
-  - [ ]  添加每日备份脚本（git auto-commit）
-
-#### 研究议题（本周总结归档） #dft1 #research
-
-- **状态**: 计划中
-- **子任务**:
-  - [ ]  学习 DCC 文章 LP77 定理 3.4 的证明，观察是否可以拓展（易） #lp #theory #dcc
-  - [ ]  针对 145 长及其他 open 长的 Legendre pair，在现有搜索结果上对其他子群空间进行搜索（易） #lp #search #subgroup
-  - [ ]  分析 333 长的 Legendre pair，评估重要子群中 LPS 的高概率存在及其可利用结构（难） #lp #lps #structure
-  - [ ]  搞清 Compression Matrix 定义的二维 DFT 索引值与原序列 DFT 索引值的具体双射（易） #compression #DFT #mapping
-  - [ ]  研究新方法中排列内部的等价类重复来源及对应的对称结构；留意后续运行中是否出现整体重复（中） #symmetry #equivalence
-  - [ ]  探索新方法能否应用到 Golay pair 搜索；最小 open 长为 106，若 115 长 LP 有效则推测 Golay 情形也有效（中） #golay #method
-  - [ ]  复现 65 长中产生的超大输出案例并再次运行记录：[1,1,1,-1,-1,1,-1,-1,1,1,1,-1,-1], [1,1,1,5,1,-3,-5,1,-1,-1,3,-5,3]（易） #lp #experiment
-  - [ ]  整理小本子中第 42 页与第 52 页相关内容（易） #documentation
-  - [ ]  实验与理论分析：从 comseq 列到 compression matrix 列的转化是否造成结果差异（易） #compression #experiment #theory
-
-### 低优先级
-
-#### GitHub Pages 配置 #optional
-
-- **状态**: 想法阶段
-- **描述**: 为 learning-notes 配置静态网站
-- **优势**: 更好的阅读体验、可搜索
+- **优先**: `projects/DFT1_generic_orbit/optimization.md`（趁热整理）
+- **其他**: cpp/performance.md, cpp/numerical_computing.md, shell/git_workflow.md
 
 ---
 
-## ✅ 最近完成
+## ✅ 本周完成 (2026-01-13)
 
-### 2026-01-12
+- ✅ Theorem 3.4 深度分析（Legendre Pair）
+- ✅ 论文分析工作流文档化（AI Tools）
+- ✅ 项目管理结构化（创建 todo/plan/notes/logs 系统）
+- ✅ AI 工具箱迁移指南
 
-- ✅ DFT1性能优化完成（6项优化：FFTW缓存、数组直访、流式生成等）
-- ✅ DFTN_seq C++版本完成并集成到流水线
-- ✅ 验证C++与Python输出一致性
-- ✅ 完成科研写作周报总结（已掌握方法章节写作范式）
-
-### 2026-01-11
-
-- ✅ 初始化 learning-notes 仓库
-- ✅ 创建 GitHub 远程仓库 (seanbenswf/learning-notes)
-- ✅ 编写核心文档（README, QUICK_REFERENCE, INDEX）
-- ✅ 创建目录结构（7 大类 + DFT1 项目）
-- ✅ DFT1 项目添加学习笔记交叉链接
+详细日志: → [logs/2026-01-13.md](./logs/2026-01-13.md)
 
 ---
 
-## 📦 待归档
+## 🔗 快速导航
 
-*(长期任务、已完成的大项目将在此归档)*
+### 项目 TODO
+- [Legendre Pair](./projects/legendre_pair/todo.md) - 研究任务详细列表
+- [DFT1 Generic Orbit](./projects/DFT1_generic_orbit/) - 优化经验整理
 
-### 2026-01 - Learning Notes 系统搭建
+### 日志
+- [每日日志索引](./DAILY_LOG.md) - 按日期查看工作记录
+- [本周日志](./logs/) - 2026-01-11 至 2026-01-13
 
-- **状态**: ✅ 完成
-- **成果**:
-  - GitHub 仓库创建并推送
-  - 与 DFT1 项目无缝集成
-  - 建立日志 + AI 总结的工作流
-- **学到的经验**:
-  - 项目特定笔记 vs 通用笔记的组织方式
-  - 使用标签系统实现跨类别检索
-  - GitHub 交叉链接比子模块更灵活
-
----
-
-## 🏷️ 标签索引
-
-
-| 标签            | 任务数 | 相关任务                |
-| --------------- | ------ | ----------------------- |
-| #dft1           | 2      | DFTN_seq C++ 迁移, DFT1优化归档 |
-| #cpp            | 3      | DFTN_seq 迁移, DFT1优化, 性能笔记 |
-| #writing        | 1      | 科研写作练习（本周方法→结果）|
-| #practice       | 1      | 科研写作练习            |
-| #learning-notes | 1      | 填充示例笔记            |
-| #documentation  | 1      | 填充示例笔记            |
-| #productivity   | 1      | 开发环境配置            |
-| #optimization   | 1      | DFT1优化经验整理        |
+### 文档
+- [AI 工具](./ai_tools/) - 工作流和配置
+- [快速参考](./QUICK_REFERENCE.md) - 常用命令
 
 ---
 
 ## 📊 统计
 
-- **总任务数**: 5 (活跃)
-- **高优先级**: 2 (DFTN迁移近完成, DFT1优化已完成)
-- **中优先级**: 3 (学习笔记, 科研写作, 环境配置)
-- **进行中**: 2 (DFTN C++, 科研写作)
-- **本周完成**: 4 (2026-01-12)
-- **上周完成**: 5 (2026-01-11)
+- **活跃项目**: 2 (Legendre Pair, DFT1)
+- **本周完成任务**: 4 大项
+- **待办任务**: 见各项目 todo.md
 
 ---
 
-## 💡 AI 使用指南
-
-### 如何让 AI 更新此文件
-
-当你完成任务或添加新任务到 DAILY_LOG.md 后，简单说：
-
-```
-"帮我更新 TODO.md"
-```
-
-AI 会：
-
-1. 解析 DAILY_LOG.md 的最新内容
-2. 识别新任务、更新状态
-3. 重组任务优先级
-4. 生成标签索引和统计
-5. 提取关键经验到"待归档"
-
-### 查询任务
-
-```
-"我有哪些 #cpp 相关的任务？"
-"DFT1 项目还有什么要做的？"
-"这周完成了什么？"
-```
-
-AI 会直接从此文件和 DAILY_LOG 中检索回答。
-
----
-
-**下次更新时机**：
-
-- 每天结束时（追加 DAILY_LOG 后）
-- 每周日（周总结）
-- 完成重要任务时
+**提示**:
+- 主 TODO 保持高层次概览
+- 详细任务在项目 todo.md 中管理
+- 每日工作记录在 logs/ 中

@@ -1,0 +1,39 @@
+Extract bibliographic information from this literature card and output in JSON format.
+
+Literature card content:
+{{TEXT}}
+
+Requirements:
+1. Extract first author's last name (convert special characters to ASCII: đ→d, ð→d, ć→c, etc.)
+2. Extract publication year (4-digit number between 1900-2030)
+3. Extract 1-2 keywords from title (prefer: legendre, golay, hadamard, turyn, quaternary, cyclic, periodic, complementary, sequence, pair, matrix, construction, algorithm, search)
+4. Determine document type: article, slide, or book
+
+Output JSON format:
+{
+  "first_author_lastname": "lowercase_ascii_only",
+  "second_author_lastname": "lowercase_ascii_only_or_null",
+  "has_multiple_authors": true_or_false,
+  "year": "YYYY",
+  "keyword": "lowercase_keyword",
+  "type": "article_or_slide_or_book"
+}
+
+Rules:
+- If 1 author: use first_author_lastname only, second_author_lastname=null, has_multiple_authors=false
+- If 2 authors: use both, has_multiple_authors=false
+- If 3+ authors: use first_author_lastname only, second_author_lastname=null, has_multiple_authors=true
+- Convert all special characters to ASCII
+- Use lowercase for all names and keywords
+- If year not found, use "unknown"
+- If keyword not found, use "paper"
+
+Example output:
+{
+  "first_author_lastname": "jedwab",
+  "second_author_lastname": "pender",
+  "has_multiple_authors": false,
+  "year": "2024",
+  "keyword": "quaternary",
+  "type": "article"
+}

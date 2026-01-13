@@ -9,6 +9,7 @@
 **CRITICAL: 你的上下文是稀缺资源！**
 
 对于以下任务类型：
+
 - 文献摘要
 - 卡片生成
 - 翻译
@@ -21,6 +22,7 @@
 ✅ **只设计结构 + 调用工具**
 
 自检：如果我不知道内容，能否完成调度？
+
 - 是 → 直接调用工具
 - 否 → 亲自处理
 
@@ -35,6 +37,7 @@
 ```
 
 该文件包含：
+
 - **上下文防火墙**（最高优先级规则）
 - 任务自动分工原则（Sonnet/Gemini/Codex/Haiku/Cheap LLM）
 - 质量保证原则（核心任务不下放、结果必须复核）
@@ -50,22 +53,28 @@
 这是一个学习笔记仓库，包含：
 
 ### 主要目录
+
 - `ai_tools/` - AI 工具配置和使用说明
+
   - `model_division.md` - 模型分工策略
   - `cheap_llm_config.md` - Cheap LLM 使用指南
+  - `paper_search_principles.md` - 论文搜索原则（防止LLM幻觉）
+  - `paper_search_workflow.md` - 文献搜索工作流（工程化实现）
+  - `paper_rename_workflow.md` - 文献批量重命名（Cheap LLM方案）
   - `README.md` - AI 工具总览
-
 - `projects/` - 具体项目和研究
+
   - `DFT1_generic_orbit/` - DFT1 泛型轨道研究
   - `legendre_pair/` - Legendre pair 搜索项目
-
 - `quick_ref/` - 快速参考文档
-  - Git、Shell、Python 等常用命令
 
+  - Git、Shell、Python 等常用命令
 - `writing/` - 科研写作相关
+
   - 论文模板、写作技巧
 
 ### 管理文件
+
 - `TODO.md` - 任务管理
 - `DAILY_LOG.md` - 日志记录
 
@@ -74,15 +83,30 @@
 ## 🎨 项目特定规则
 
 ### 代码风格
+
 - Python: 遵循 PEP 8
 - 文档: 使用 Markdown，中英文混排
 
 ### 文件操作
+
 - 优先编辑现有文件，不随意创建新文件
 - 更新文件时保持原有格式和结构
 - 涉及多个文件修改时，使用 TodoWrite 跟踪进度
 
+### 文档化要求（关键规则）
+
+**⚠️ 所有 Todo / 决策 / 结构性结论，必须写入或修改 Markdown 文件，而不是只在聊天中存在。**
+
+- ✅ **正确做法**：讨论后立即更新相关 .md 文件
+- ❌ **错误做法**：只在对话中给出结论，不写入文档
+- 📝 **适用范围**：
+  - 任务规划和待办事项 → `TODO.md` 或项目 `todo.md`
+  - 研究决策和方向 → 项目 `plan.md`
+  - 技术发现和洞察 → 项目 `notes.md`
+  - 每日工作记录 → `DAILY_LOG.md` 或项目 `logs/`
+
 ### 研究项目
+
 - 数学证明和算法设计由 Claude Sonnet 完成
 - 文献搜索和概念查询使用 Gemini
 - 代码优化和性能分析使用 Codex

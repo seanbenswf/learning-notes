@@ -23,13 +23,19 @@ Legendre对是一对序列，满足特定的自相关和互相关性质：
 ```
 legendre_pair/
 ├── README.md           # 项目主索引（本文件）
+├── todo.md             # 任务管理
+├── plan.md             # 研究计划和方向
+├── notes.md            # 研究笔记和技术发现
+├── logs/               # 每日研究日志
+│   └── 2026-01-13.md
 ├── papers/             # 相关论文
 │   ├── README.md       # 论文索引
+│   ├── notes/          # 论文笔记
+│   │   └── turner_2021_theorem3.4_correct.md
 │   ├── jedwab_pender_2024.pdf
 │   └── kotsireas_et_al_2024.pdf
 ├── code/               # 搜索算法实现（待建）
-├── data/               # 计算结果和数据（待建）
-└── notes/              # 研究笔记（待建）
+└── data/               # 计算结果和数据（待建）
 ```
 
 ---

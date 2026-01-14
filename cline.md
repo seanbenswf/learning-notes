@@ -291,4 +291,51 @@ learning-notes/
 
 ---
 
+## 经验教训与最佳实践
+
+### Git CLI 使用注意事项
+
+**问题**：直接使用 git 命令（如 git log、git push）时可能出现交互式界面问题
+
+**原因**：某些 git 命令（如 git log）默认使用 pager（如 less），导致终端进入交互模式
+
+**解决方案**：
+1. **简单命令**（如 git push）：让用户在 CLI 中手动执行，避免交互问题
+2. **查看命令**：使用 `--no-pager` 参数避免交互
+   ```bash
+   git --no-pager log -1 --oneline
+   git --no-pager status
+   ```
+3. **批量操作**：先 add 和 commit，由用户完成 push
+4. **信息查询**：使用更简单的命令替代复杂查询
+   - 用 `git log -1 --oneline` 而非 `git log`
+   - 用 `git diff --stat` 而非 `git diff`
+
+**原则**：避免执行可能导致终端进入交互状态的 git 命令
+
+### .gitignore 配置经验
+
+**要点**：
+- 区分忽略文件和跟踪文件的规则
+- 使用否定规则（!）保留需要跟踪的文件
+- 注意规则的顺序和匹配模式
+
+**示例**：
+```gitignore
+# 忽略 PDF 文件
+papers/*.pdf
+
+# 但保留 Markdown 文件
+!papers/*.md
+!papers/README.md
+
+# 忽略整个目录
+papers/cards/
+
+# 保留 .gitkeep 文件
+!.gitkeep
+```
+
+---
+
 **核心提醒**：你的价值在于**组织**和**记录**，而不是创造。让研究者专注于研究，让助手专注于管理。

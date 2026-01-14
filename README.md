@@ -25,7 +25,8 @@
 
 | 项目 | 链接 | 状态 |
 |------|------|------|
-| 🧬 DFT1 Sequence Reconstruction | [projects/DFT1_generic_orbit/](projects/DFT1_generic_orbit/) | 🟢 Active |
+| 🧬 DFT1 Sequence Reconstruction | [projects/DFT1_generic_orbit/](projects/DFT1_generic_orbit/) | 🟢 文档整理中 |
+| 📊 Legendre Pair | [projects/legendre_pair/](projects/legendre_pair/) | 🟢 进行中 |
 | 📊 其他项目... | [projects/](projects/) | 待补充 |
 
 ## ⚡ 快速参考
@@ -33,6 +34,7 @@
 - **常用命令速查** → [QUICK_REFERENCE.md](QUICK_REFERENCE.md)
 - **任务和日志管理** → [TODO.md](TODO.md) + [DAILY_LOG.md](DAILY_LOG.md)
 - **AI 开发工具** → [ai_tools/](ai_tools/) - Claude Code + Codex + Gemini 协同配置
+- **新项目创建** → [.templates/project_init_guide.md](.templates/project_init_guide.md) - 项目初始化指南
 - **DFT1 项目索引** → [projects/DFT1_generic_orbit/INDEX.md](projects/DFT1_generic_orbit/INDEX.md)
 - **全文搜索** → 本仓库 GitHub 搜索功能
 
@@ -178,10 +180,11 @@ grep -r "TODO\|FIXME" ~/learning-notes --include="*.md"
 
 ## 📊 统计
 
-- **总笔记数**: 20+
-- **项目笔记**: DFT1 (15+)
-- **更新频率**: 每周 2-3 次
-- **最后更新**: 2026-01-11
+- **总笔记数**: 30+
+- **活跃项目**: 2 (DFT1, Legendre Pair)
+- **项目笔记**: DFT1 (15+), Legendre Pair (10+)
+- **更新频率**: 每周 3-4 次
+- **最后更新**: 2026-01-14
 
 ## 🎓 使用场景
 

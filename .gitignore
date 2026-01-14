@@ -11,7 +11,11 @@
 build/
 dist/
 bin/
-papers/
+
+# Papers
+papers/*.pdf
+!papers/*.md
+!papers/README.md
 # Python
 __pycache__/
 *.pyc
@@ -35,7 +39,9 @@ CMakeCache.txt
 *.cmake
 
 # IDE and Editor
-.vscode/
+.vscode/settings.local.json
+.vscode/tasks.json
+.vscode/launch.json
 .idea/
 *.swp
 *~

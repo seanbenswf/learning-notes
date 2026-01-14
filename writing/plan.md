@@ -238,6 +238,60 @@ This result aligns with [理论预测或领域意义].
 
 ---
 
+### 2026-01-14
+
+**训练主题**: 逻辑转折与衔接句专项训练
+
+**完成情况**:
+
+- [X] 阶段一：热身与准备
+- [X] 阶段二：诊断与标注（partial_seq_filling.tex 逻辑跳跃分析）
+- [ ] 阶段三：高强度改写
+- [ ] 阶段四：新段落创作
+- [ ] 阶段五：反思与记录
+
+**关键发现**:
+
+1. **数学表述的精确性问题**：
+   - ❌ "relations between equivalent complete sequences and equivalent partial sequences"
+   - 歧义：字面意思是"两组等价的序列之间的关系"
+   - 实际想表达："两种序列上的等价关系之间的关系"
+   - ✓ 正确表述："correspondence between equivalence on complete sequences and equivalence on partial sequences"
+
+2. **双向关系的重要性**：
+   - 不是单向的"扩展"（complete → partial）
+   - 而是双向的"对应"（complete ↔ partial）
+   - 正向：完整序列等价 → 部分序列等价
+   - 逆向：部分序列等价 → 存在完整序列等价（这个才是推出 Proposition 的关键）
+
+3. **过渡句的作用**：
+   - 从"定义+例子"到"性质讨论"需要过渡句
+   - 过渡句应该回扣前文动机（等价类层面搜索）
+   - 使用 "Since... we need to..." 建立因果关系
+
+4. **工具箱结构优化**：
+   - 实施了"核心+扩展"模式（方案2）
+   - 核心工具箱从 386 行缩减到 329 行
+   - 深度内容独立到 `toolkit_deep_dive/`
+   - 创建了两个深度文档：
+     - `causality_vs_addition.md` - 因果vs递进详解
+     - `logical_jump_fixes.md` - 逻辑跳跃诊断与修复案例集
+
+**能力评估**:
+
+- 识别好句子：⭐⭐⭐⭐⭐
+- 诊断自己的不足：⭐⭐⭐⭐⭐（能发现数学表述的精确性问题）
+- 主动建造：⭐⭐⭐⭐
+- 高强度改写：⭐⭐⭐（待继续训练）
+
+**改进计划**:
+
+1. 继续完成今天的高强度改写训练
+2. 应用今天学到的"correspondence"表述，修复 partial_seq_filling.tex 的过渡句
+3. 明天重点：贡献陈述句专项训练（not only... but also...）
+
+---
+
 ## 🗓️ 本周训练安排
 
 ### 周一（2026-01-13）

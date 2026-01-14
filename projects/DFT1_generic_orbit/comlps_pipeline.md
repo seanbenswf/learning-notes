@@ -58,3 +58,13 @@ bash comlps_pipeline/run.sh --ell 115 --compress 23 --generator ell115/comlps.mo
 - 生成器脚本: `ell115/comlps.mod*.py`
 - 等价类去重: `find_charm_bracelet`
 - 配置目录: `DFT1_generic_orbit/config/`
+
+---
+
+## 与 DFT 主项目关联
+
+已将 comlps_generator 作为 DFT 项目的 submodule 集成。
+
+## 一致性说明
+
+生成的 `comlps.txt` 与历史文件逐行可能不同，但在 charm-bracelet 等价类集合上应保持一致（代表元选择不同属正常现象）。

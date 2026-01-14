@@ -193,7 +193,13 @@ before any exhaustive enumeration begins.
 | 转换 | This enables, This allows, This leads to |
 | 对比 | However, In contrast, While |
 | 递进 | Moreover, Furthermore, Additionally |
-| 解释 | Specifically, In particular, Namely |
+| 解释 | Specifically, In particular, Namely, Formally |
+| 强调 | Notably, Interestingly, Remarkably |
+
+**注**：Formally 用于引出形式化定义或精确表述，常与 Intuitively 配对使用。
+
+**常见混淆**: 因果 vs 递进经常被混淆。详细辨析和判断技巧请参考：
+→ [因果 vs 递进：常见混淆辨析](toolkit_deep_dive/causality_vs_addition.md)
 
 ### 使用场景
 - 任何需要连接两个句子的地方

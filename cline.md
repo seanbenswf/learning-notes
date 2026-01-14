@@ -324,25 +324,39 @@ learning-notes/
 
 ## 经验教训与最佳实践
 
-### Git CLI 使用注意事项
+### 命令行交互问题
 
-**问题**：直接使用 git 命令（如 git log、git push）时可能出现交互式界面问题
+**问题**：执行 bash 命令时可能卡住或进入交互模式
 
-**原因**：某些 git 命令（如 git log）默认使用 pager（如 less），导致终端进入交互模式
+**原因**：
+1. 某些 git 命令默认使用 pager（如 less）
+2. 命令输出过长导致终端卡顿
+3. 交互式命令（如 git push）等待用户输入
 
 **解决方案**：
-1. **简单命令**（如 git push）：让用户在 CLI 中手动执行，避免交互问题
-2. **查看命令**：使用 `--no-pager` 参数避免交互
+1. **避免执行可能卡住的命令**：让用户在 CLI 中手动执行
+   ```bash
+   # 不要执行这些命令
+   git push
+   git log  # 不带 --no-pager
+   git diff  # 输出过长
+   ```
+2. **查看命令**：使用 `--no-pager` 参数
    ```bash
    git --no-pager log -1 --oneline
    git --no-pager status
    ```
-3. **批量操作**：先 add 和 commit，由用户完成 push
-4. **信息查询**：使用更简单的命令替代复杂查询
+3. **简化查询**：使用更简单的参数
    - 用 `git log -1 --oneline` 而非 `git log`
    - 用 `git diff --stat` 而非 `git diff`
+   - 用 `git status --short` 而非 `git status`
+4. **批量操作**：先 add 和 commit，由用户完成 push
 
-**原则**：避免执行可能导致终端进入交互状态的 git 命令
+**原则**：
+- 优先避免执行 bash 命令
+- 如必须执行，使用非交互式参数
+- 简单命令也建议用户手动执行
+- 只在绝对必要时使用 execute_command
 
 ### .gitignore 配置经验
 

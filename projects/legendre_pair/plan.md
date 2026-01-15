@@ -20,7 +20,7 @@
   - 基于伽罗瓦理论的 PSD 对称性定理
   - 提供必要条件，用于快速筛选候选序列
   - 不同压缩参数覆盖互补的频率集合
-  - 详细分析见：`papers/notes/turner_2021_theorem3.4_correct.md`
+  - 详细分析见：`notes/turner_2021_theorem3.4_correct.md`
 
 ### 最近完成的工作
 
@@ -84,8 +84,10 @@
 
 ### 本周 (2026-01-13 至 01-19)
 
-- [ ] 完成 Compression Matrix 索引双射的理论分析
-- [ ] 复现 65 长超大输出案例
+- [x] 完成 Compression Matrix 索引双射的理论分析
+  - ✅ 建立完整理论框架，发现 ComMat-CRT 对偶关系
+  - 📄 详见：`notes/ComMat_DFT_discussion.md`
+- [x] 复现 65 长超大输出案例
 - [ ] 整理小本子笔记（第 42、52 页）
 
 ### 本月 (2026-01)
@@ -105,5 +107,11 @@
 
 ## 📚 相关资源
 
-- [Turner et al. 2021 论文分析](./papers/notes/turner_2021_theorem3.4_correct.md)
-- [项目 README](./README.md)
+### 理论文档
+- [Compression Matrix 与 DFT 索引映射理论](./notes/ComMat_DFT_discussion.md) - ComMat-CRT 对偶关系的完整推导
+- [Turner et al. 2021 论文分析](./notes/turner_2021_theorem3.4_correct.md) - Theorem 3.4 的详细解释
+
+### 项目文档
+- [项目 README](./README.md) - 项目概述和索引
+- [任务管理](./todo.md) - 当前任务和已完成工作
+- [研究计划](./plan.md) - 本文件

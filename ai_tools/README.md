@@ -25,6 +25,7 @@
 | [**paper_search_principles.md**](./paper_search_principles.md) | 论文搜索原则：防止LLM幻觉的文献检索规则 | 📚 科研用户 |
 | [**paper_search_workflow.md**](./paper_search_workflow.md) | 文献搜索工作流：工程化实现方案与工具链 | 📚 科研用户 |
 | [**paper_rename_workflow.md**](./paper_rename_workflow.md) | 文献批量重命名：使用Cheap LLM统一命名格式 | 📚 科研用户 |
+| [**daily_archiving_workflow.md**](./daily_archiving_workflow.md) | 每日归档流程：标准化的每日更新和归档工作流 | 📋 项目管理者 |
 | [**AI_TOOLS_SETUP.md**](./AI_TOOLS_SETUP.md) | 技术配置：安装、配置、故障排查 | 🔧 配置维护者 |
 | [**MIGRATION_GUIDE.md**](./MIGRATION_GUIDE.md) | 迁移指南：如何将工具箱迁移到新环境 | 🚀 迁移部署者 |
 | [**mcp_config_example.json**](./mcp_config_example.json) | MCP配置示例 | 🔧 配置参考 |
@@ -124,11 +125,17 @@ python3 cheap-llm-cli.py --help
 
 - **配置日期**: 2026-01-12
 - **最后测试**: 2026-01-12
+- **最后更新**: 2026-01-15
 - **状态**: ✅ 全部正常
 
 ---
 
 ## 🔄 更新日志
+
+### 2026-01-15
+- ✅ 创建每日归档流程文档（daily_archiving_workflow.md）
+  - 标准化的每日更新和归档工作流
+  - 包含完整的流程步骤和模板
 
 ### 2026-01-14
 - ✅ GLM4.7 (日常秘书) 入职

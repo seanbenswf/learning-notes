@@ -2,7 +2,7 @@
 
 > 按日期组织的工作日志索引
 
-**最后更新**: 2026-01-13
+**最后更新**: 2026-01-15
 
 ---
 
@@ -30,6 +30,9 @@
 
 | 日期 | 主要工作 | 相关项目 |
 |------|---------|---------|
+| [01-15](./logs/2026-01-15.md) | 文献分析、OPTIMIZATION_REPORT整合、LPS Orbit Search集成、每日归档工作流 | Legendre Pair, DFT1, AI Tools |
+| [01-14](./logs/2026-01-14.md) | DFT 日志分析（path1_11 vs path2_11） | Legendre Pair |
+| [01-14](./logs/2026-01-14-project-reorganization.md) | 项目结构优化、DFT1 标准化 | 全局 |
 | [01-13](./logs/2026-01-13.md) | Theorem 3.4 分析、工作流文档化、项目结构化 | Legendre Pair, AI Tools |
 | [01-12](./logs/2026-01-12.md) | Cheap LLM CLI 工具、DFT1 性能测试 | AI Tools, DFT1 |
 | [01-11](./logs/2026-01-11.md) | 项目初始化、DFTN_seq C++ 迁移 | DFT1 |
@@ -67,9 +70,9 @@ EOF
 
 ## 📊 统计
 
-- **总日志数**: 3
-- **本月日志**: 3
-- **活跃项目**: Legendre Pair, DFT1, AI Tools
+- **总日志数**: 6
+- **本月日志**: 6
+- **活跃项目**: Legendre Pair, DFT1, AI Tools, 全局
 
 ---
 

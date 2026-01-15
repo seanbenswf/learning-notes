@@ -2,7 +2,7 @@
 
 > 数学研究：Legendre对的搜索与构造问题
 
-最后更新：2026-01-12
+最后更新：2026-01-15
 
 ---
 
@@ -26,16 +26,30 @@ legendre_pair/
 ├── todo.md             # 任务管理
 ├── plan.md             # 研究计划和方向
 ├── notes.md            # 研究笔记和技术发现
+├── notes/              # 详细研究笔记
+│   ├── ComMat_DFT_discussion/    # Compression Matrix 与 DFT 索引映射理论
+│   │   ├── ComMat_DFT_discussion.md
+│   │   ├── ComMat_DFT_discussion.tex
+│   │   └── ComMat_DFT_discussion.pdf
+│   └── turner_2021_theorem3.4/   # Turner et al. (2021) Theorem 3.4 深度分析
+│       ├── turner_2021_theorem3.4_correct.md
+│       ├── turner_2021_theorem3.4_correct.tex
+│       └── turner_2021_theorem3.4_correct.pdf
 ├── logs/               # 每日研究日志
-│   └── 2026-01-13.md
+│   ├── 2026-01-13.md
+│   ├── 2026-01-14.md
+│   └── 2026-01-15.md
 ├── papers/             # 相关论文
-│   ├── README.md       # 论文索引
+│   ├── README.md       # 论文索引与详细研究现状 ⭐
+│   ├── cards/          # 文献卡片（AI生成的结构化摘要）
 │   ├── notes/          # 论文笔记
 │   │   └── turner_2021_theorem3.4_correct.md
-│   ├── jedwab_pender_2024.pdf
-│   └── kotsireas_et_al_2024.pdf
+│   ├── articles/      # PDF论文文件
+│   ├── books/          # 参考书籍
+│   └── slides/         # 会议幻灯片
 ├── code/               # 搜索算法实现（待建）
-└── data/               # 计算结果和数据（待建）
+├── data/               # 计算结果和数据（待建）
+└── Lps.Orbits.project.summary.md  # LPS Orbit Search 项目总结（新组件化搜索工具）
 ```
 
 ---
@@ -74,17 +88,45 @@ legendre_pair/
 
 ### 算法技术
 
-#### 1. 索引分离搜索（Index Separation）
+#### 1. LPS Orbit Search（新组件化工具）
+- **项目总结：** 📄 [Lps.Orbits.project.summary.md](./Lps.Orbits.project.summary.md)
+- **核心功能：** 
+  - Step0：结构分析（计算compress/comp_out/classes）
+  - Step1：枚举 + PSD上界过滤 + pair check + charm去重
+  - Step2：解压缩/orbit枚举（codegen版）
+- **特性：**
+  - 配置驱动、可复用、可调试的组件
+  - 支持一键运行和分步调试
+  - 支持并行化处理
+  - 完备化扩张（避免等价类遗漏）
+- **使用示例：**
+  ```bash
+  # 一键运行
+  python3 Lps.Orbit.Search/scripts/orbit-search run \
+    --spec Lps.Orbit.Search/spec/ell55.json \
+    --out-dir Lps.Orbit.Search/out/ell55 \
+    --keep-intermediate
+  ```
+
+#### 2. Compression Matrix 方法
+- **原理：** 将一维序列重排为二维矩阵，利用 2D DFT 进行搜索
+- **核心发现：** ComMat-CRT 对偶关系
+  - 空间域使用 ComMat 映射排列元素
+  - 频域使用 CRT 映射对应索引
+- **优势：** 相位因子自然分解，计算效率提升
+- **详细理论：** 📄 [notes/ComMat_DFT_discussion/ComMat_DFT_discussion.md](notes/ComMat_DFT_discussion/ComMat_DFT_discussion.md)
+
+#### 2. 索引分离搜索（Index Separation）
 - **原理：** 分离偶数/奇数索引的子序列
 - **优势：** 大幅降低搜索空间复杂度
 - **来源：** Kotsireas et al. 2024
 
-#### 2. 增强PSD测试
+#### 3. 增强PSD测试
 - **原理：** 利用分圆域的Galois理论
 - **功能：** 过滤无效候选对
 - **效果：** 提前剪枝，加速搜索
 
-#### 3. 分布式计算
+#### 4. 分布式计算
 - **目标：** ℓ = 115（二元）和 ℓ = 42（四元）
 - **网络：** Distributive等分布式项目
 

@@ -129,6 +129,27 @@ learning-notes/
 
 ## 🔄 日常工作流
 
+### ⏰ 每日归档流程
+
+**重要提醒**：每天工作结束前，请执行每日归档流程，确保所有工作内容都被正确记录和整理。
+
+📋 **标准流程**：
+1. 使用 `git status --short` 查看今日所有变更
+2. 识别新增/修改/删除的文件，判断归属项目
+3. 为每个项目创建/更新今日日志（`projects/[项目名]/logs/YYYY-MM-DD.md`）
+4. 更新项目的 `todo.md`, `plan.md`, `notes.md`
+5. 创建全局今日日志（`logs/YYYY-MM-DD.md`）
+6. 更新 `DAILY_LOG.md` 和根目录 `TODO.md`
+7. 验证所有更新后提交到 Git
+
+📖 **详细文档**：[每日归档流程](ai_tools/daily_archiving_workflow.md)
+
+✨ **快速命令**：
+```bash
+# 执行每日归档（告诉 AI "执行每日归档" 即可）
+# AI 会自动按照标准流程完成所有更新
+```
+
 ### 添加通用笔记
 ```bash
 cd ~/learning-notes
@@ -143,6 +164,23 @@ cd ~/learning-notes
 echo "# 项目发现" > projects/DFT1_generic_orbit/findings.md
 # 编辑内容
 git add . && git commit -m "DFT1: 新发现或优化日志" && git push
+```
+
+### 添加项目日志
+
+```bash
+cd ~/learning-notes
+
+# 创建项目今日日志
+echo "# $(date +%Y-%m-%d) [项目名] 研究日志" > projects/legendre_pair/logs/$(date +%Y-%m-%d).md
+
+# 编辑内容，记录今日完成的工作
+# - 完成的工作
+# - 关键发现
+# - 技术要点
+# - 下一步计划
+
+git add . && git commit -m "Daily: 项目日志更新" && git push
 ```
 
 ### 从项目引用笔记
@@ -184,7 +222,7 @@ grep -r "TODO\|FIXME" ~/learning-notes --include="*.md"
 - **活跃项目**: 2 (DFT1, Legendre Pair)
 - **项目笔记**: DFT1 (15+), Legendre Pair (10+)
 - **更新频率**: 每周 3-4 次
-- **最后更新**: 2026-01-14
+- **最后更新**: 2026-01-15
 
 ## 🎓 使用场景
 

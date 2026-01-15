@@ -2,7 +2,7 @@
 
 > 本项目的任务管理文件
 
-**最后更新**: 2026-01-13
+**最后更新**: 2026-01-15
 
 ---
 
@@ -10,9 +10,25 @@
 
 ### 高优先级
 
-- [ ] 搞清 Compression Matrix 定义的二维 DFT 索引值与原序列 DFT 索引值的具体双射 #compression #DFT #mapping
-- [ ] 复现 65 长中产生的超大输出案例并再次运行记录 #lp #experiment
-  - 输入：[1,1,1,-1,-1,1,-1,-1,1,1,1,-1,-1], [1,1,1,5,1,-3,-5,1,-1,-1,3,-5,3]
+- [x] 搞清 Compression Matrix 定义的二维 DFT 索引值与原序列 DFT 索引值的具体双射 #compression #DFT #mapping
+  - ✅ 完成详细理论推导和证明
+  - ✅ 发现 ComMat-CRT 对偶关系
+  - 📄 详见：`notes/ComMat_DFT_discussion/ComMat_DFT_discussion.md`
+
+- [ ] 精读 Perera & Kotsireas (2025) - FFT-like 低复杂度算法文献 #fft #algorithm #theory
+  - **核心突破：** 算术复杂度从 O(ℓ²) 降至 O(ℓ log ℓ)
+  - **速度提升：** 比传统组合算法快99%（ℓ = 45, 63）
+  - **理论贡献：**
+    - 推导Legendre对矩阵方程行列式：det(M(ℓ)) = 2ℓ(ℓ+1)^(ℓ-1)
+    - 确定特征值（2和2ℓ+2）、特征多项式和谱半径
+    - 发现PSD不变性：PSD(A,s) + PSD(B,s) = 2ℓ+2
+  - **应用目标：** 搜索任意奇数长度的Legendre对
+  - **重点理解：**
+    1. FFT-like算法的核心思想（Bluestein算法应用）
+    2. 矩阵方程M(ℓ)x = b的理论基础
+    3. PSD不变性的数学证明
+    4. 如何在实际搜索中实现该算法
+  - 📄 文献卡片：`papers/cards/perera_kotsireas_2025_fft_like.md`
 
 ### 中优先级
 
@@ -34,10 +50,27 @@
 
 ## ✅ 已完成
 
+### 2026-01-15
+
+- [x] 深入研究 Compression Matrix 与 DFT 索引映射关系 #compression #DFT #theory
+  - 建立了完整的理论框架
+  - 证明了 ComMat 映射和 CRT 映射的逆映射公式
+  - 发现了 ComMat-CRT 对偶关系（空间域 vs 频域）
+  - 核心定理：$\text{DFT}_{2D}(p, q) = \text{DFT}_{1D}(k)$，其中 $p = k \bmod n$，$q = k \bmod m$
+  - 给出了长度 15 的完整例子和详细展开验证
+  - 证明已通过 Gemini 审查确认正确
+  - 文档：`notes/ComMat_DFT_discussion/ComMat_DFT_discussion.md`
+
+### 2026-01-14
+
+- [x] 复现 65 长中产生的超大输出案例并再次运行记录 #lp #experiment
+  - 输入：[1,1,1,-1,-1,1,-1,-1,1,1,1,-1,-1], [1,1,1,5,1,-3,-5,1,-1,-1,3,-5,3]
+  - 结果：成功完成，日志文件为 `ell65.log`，已本地化为 `ell65.log.md`
+
 ### 2026-01-13
 
 - [x] 学习 DCC 文章 LP77 定理 3.4 的证明，观察是否可以拓展 #lp #theory #dcc
-  - 创建详细解释文档：`papers/notes/turner_2021_theorem3.4_correct.md`
+  - 创建详细解释文档：`notes/turner_2021_theorem3.4_correct.md`
   - 深入分析频率覆盖范围问题
   - 理解为什么需要对所有因子应用定理
 

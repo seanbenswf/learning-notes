@@ -23,7 +23,7 @@
 - 提供了两阶段验证策略：先用 Theorem 3.4 快速筛选，再完整验证
 - 计算复杂度从 O(ℓ) 降低到 O(τ(ℓ))，对于 ℓ=77 有 19 倍加速
 
-**详细分析**: 见 `papers/notes/turner_2021_theorem3.4_correct.md`
+**详细分析**: 见 `notes/turner_2021_theorem3.4_correct.md`
 
 ---
 
@@ -76,7 +76,7 @@
 - δ₁-模压缩
 - 多因子验证策略
 
-**详细笔记**: `papers/notes/turner_2021_theorem3.4_correct.md`
+**详细笔记**: `notes/turner_2021_theorem3.4_correct.md`
 
 ---
 

@@ -6,6 +6,7 @@
 
 | 文档 | 描述 | 状态 |
 |------|------|------|
+| [COMLPS Pipeline](comlps_pipeline.md) | COMLPS Pipeline 文档 | 🟢 已完成 |
 | [实现细节](implementation.md) | C++ 代码实现、架构、关键算法 | 📝 编写中 |
 | [性能优化](optimization.md) | 并行化、缓存优化、性能对比 | 📝 编写中 |
 | [DFTN_seq 迁移](dftn_seq_cpp.md) | Python → C++ 版本开发日志 | 🟢 进行中 |
@@ -68,11 +69,14 @@ grep -r "#dft1" ~/learning-notes --include="*.md"
 
 ## 📊 项目时间线
 
+- **2026-01-14**: 项目结构标准化，统一项目管理结构（创建 todo.md, plan.md, notes.md, logs/）
 - **2026-01-11**: 初始化项目知识库，开始 DFTN_seq C++ 迁移
 
 ## 🏆 已完成的优化
 
-( 待填充当前和历史优化数据 )
+- **2026-01-14**: 项目结构标准化，建立统一的项目管理流程
+- **COMLPS Pipeline**: 完整的 COMLPS Pipeline 实现和文档
+- **六项优化经验**: 已归档，待整理到学习笔记
 
 ## 🚧 当前任务
 
@@ -164,5 +168,5 @@ notes-dft1
 ---
 
 **更新频率**: 每周一次  
-**最后更新**: 2026-01-11  
+**最后更新**: 2026-01-15  
 **相关仓库**: [DFT1_generic_orbit](https://github.com/用户名/DFT1_generic_orbit)

@@ -1,0 +1,231 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{a4paper, margin=1in}
+
+% --- Define Mathematical Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem*{note}{Note}
+
+% --- Metadata ---
+\title{Compression Matrix and DFT Index Mapping Discussion}
+\author{Discussion Summary}
+\date{January 15, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    This document analyzes the specific bijection between the 2D DFT indices defined by the Compression Matrix (ComMat) and the 1D DFT indices of the original sequence. We explore the mathematical duality between the spatial domain mapping (ComMat) and the frequency domain mapping (CRT), providing formal proofs and practical examples for length $N=15$. This framework clarifies how sequence rearrangement in the spatial domain leads to structured index permutations in the frequency domain.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Core Concepts}
+
+\subsection{Legendre Pair}
+\begin{definition}[Legendre Pair]
+    A Legendre Pair consists of two sequences $U$ and $V$ of length $l$ (where $l$ is odd) with elements in {+1, -1}, satisfying the Periodic Autocorrelation Function (PAF) property:
+    \begin{equation}
+        \text{PAF}_U(k) + \text{PAF}_V(k) = -2
+    \end{equation}
+    for all non-zero shifts $k \in \{1, \dots, l-1\}$.
+\end{definition}
+
+\subsection{Compression Matrix (ComMat)}
+\begin{definition}[Compression Matrix]
+    For a sequence $U$ of length $l = m \cdot n$, the Compression Matrix $M(U)$ is an $n \times m$ matrix defined by:
+    \begin{equation}
+        M(U)_{r,c} = u_{(r \cdot m + c \cdot n) \bmod (nm)}
+    \end{equation}
+    where $r \in \{0, 1, \dots, n-1\}$ is the row index and $c \in \{0, 1, \dots, m-1\}$ is the column index. This transformation maps a 1D sequence into a 2D grid based on a weighted sum of indices.
+\end{definition}
+
+\subsection{Phase Factor}
+\begin{definition}[Phase Factor]
+    A phase factor is a complex exponential of the form $e^{-2\pi \mathbf{i} \cdot \theta}$, where $\mathbf{i}$ is the imaginary unit and $\theta$ is the phase angle.
+\end{definition}
+
+In the context of the Discrete Fourier Transform (DFT), phase factors encode the relationship between frequency and position. They determine how signal components at different positions superpose and interfere. Key properties include unit magnitude and periodicity.
+
+\subsection{Discrete Fourier Transform (DFT)}
+
+\subsubsection{One-Dimensional DFT}
+For a sequence $u = [u_0, u_1, \dots, u_{N-1}]$ of length $N$:
+\begin{equation}
+    \text{DFT}_{1D}(k) = \sum_{n=0}^{N-1} u_n \cdot e^{-2\pi \mathbf{i} \cdot kn/N}
+\end{equation}
+where $n$ is the time/spatial domain index and $k$ is the frequency domain index.
+
+\subsubsection{Two-Dimensional DFT}
+For an $M \times N$ matrix $A = [A_{r,c}]$, its 2D DFT is defined as:
+\begin{equation}
+    \text{DFT}_{2D}(p, q) = \sum_{r=0}^{M-1} \sum_{c=0}^{N-1} A_{r,c} \cdot e^{-2\pi \mathbf{i} \cdot pr/M} \cdot e^{-2\pi \mathbf{i} \cdot qc/N}
+\end{equation}
+The 2D phase factor is the product of two independent 1D phase factors corresponding to the rows and columns.
+
+\section{Key Insights: Mapping Relationships}
+
+\subsection{Relationship Between ComMat and CRT Mappings}
+
+\begin{definition}[Chinese Remainder Theorem (CRT) Mapping]
+    Assuming $\gcd(m, n) = 1$, the CRT mapping provides a bijection between $\mathbb{Z}_{mn}$ and $\mathbb{Z}_m \times \mathbb{Z}_n$:
+    \begin{itemize}
+        \item \textbf{Forward}: $k \to (a, b)$ where $a = k \bmod m$, $b = k \bmod n$.
+        \item \textbf{Reverse}: $(a, b) \to k$ where $k = (a \cdot n \cdot N_m + b \cdot m \cdot M_n) \bmod (mn)$, with $N_m = n^{-1} \bmod m$ and $M_n = m^{-1} \bmod n$.
+    \end{itemize}
+\end{definition}
+
+\begin{definition}[Compression Matrix Mapping]
+    The mapping $\phi_{\text{ComMat}}: \mathbb{Z}_n \times \mathbb{Z}_m \to \mathbb{Z}_{nm}$ used in ComMat construction is:
+    \begin{itemize}
+        \item \textbf{Forward}: $(r,c) \to k = (r \cdot m + c \cdot n) \bmod (mn)$.
+        \item \textbf{Reverse}: $k \to (r, c)$ where:
+        \begin{align}
+            r &= (k \cdot m^{-1}) \bmod n \\
+            c &= (k \cdot n^{-1}) \bmod m
+        \end{align}
+    \end{itemize}
+\end{definition}
+
+\begin{proof}[Derivation of Inverse ComMat Mapping]
+    Starting from $k \equiv r \cdot m + c \cdot n \pmod{nm}$:
+    Taking modulo $m$: $k \equiv c \cdot n \pmod m \implies c \equiv k \cdot n^{-1} \pmod m$.
+    Taking modulo $n$: $k \equiv r \cdot m \pmod n \implies r \equiv k \cdot m^{-1} \pmod n$.
+    Since $\gcd(m,n) = 1$, the modular inverses $n^{-1} \pmod m$ and $m^{-1} \pmod n$ exist, making the mapping a bijection.
+\end{proof}
+
+\begin{remark}
+    The ComMat mapping is a permutation of the standard CRT mapping. Its structure is particularly advantageous for 2D DFT computations because it aligns the spatial arrangement with the periodic structure of the DFT phase factors.
+\end{remark}
+
+\section{DFT Index Correspondence}
+
+\subsection{Core Theorem}
+
+\begin{theorem}[2D to 1D DFT Index Mapping]
+    When $\gcd(m,n) = 1$, the 2D DFT of the Compression Matrix $M(U)$ and the 1D DFT of the original sequence $U$ satisfy:
+    \begin{equation}
+        \text{DFT}_{2D}(p, q) = \text{DFT}_{1D}(k)
+    \end{equation}
+    where the index correspondence is defined by the \textbf{CRT mapping}:
+    \begin{align}
+        p &= k \bmod n \\
+        q &= k \bmod m
+    \end{align}
+\end{theorem}
+
+\begin{proof}
+    The 2D DFT of the Compression Matrix is:
+    \[ \text{DFT}_{2D}(p, q) = \sum_{r=0}^{n-1} \sum_{c=0}^{m-1} M(U)_{r,c} \cdot e^{-2\pi \mathbf{i} (\frac{pr}{n} + \frac{qc}{m})} \]
+    Substituting $M(U)_{r,c} = u_{\ell}$ with $\ell = (r \cdot m + c \cdot n) \bmod (nm)$, we look at the 1D DFT term:
+    \[ u_{\ell} \cdot e^{-2\pi \mathbf{i} \cdot k\ell/(nm)} = u_{\ell} \cdot e^{-2\pi \mathbf{i} \cdot k(rm + cn)/(nm)} = u_{\ell} \cdot e^{-2\pi \mathbf{i} (\frac{kr}{n} + \frac{kc}{m})} \]
+    Comparing the phase factors:
+    \[ e^{-2\pi \mathbf{i} (\frac{pr}{n} + \frac{qc}{m})} = e^{-2\pi \mathbf{i} (\frac{kr}{n} + \frac{kc}{m})} \iff \frac{pr}{n} + \frac{qc}{m} \equiv \frac{kr}{n} + \frac{kc}{m} \pmod{1} \]
+    This holds for all $r, c$ if $p \equiv k \pmod n$ and $q \equiv k \pmod m$.
+\end{proof}
+
+\begin{remark}
+    This theorem reveals a fundamental \textbf{Spatial-Frequency Duality}:
+    \begin{itemize}
+        \item \textbf{Spatial Domain}: Data is rearranged via the ComMat mapping.
+        \item \textbf{Frequency Domain}: Spectral indices are permuted via the CRT mapping.
+    \end{itemize}
+\end{remark}
+
+\section{Specific Example: Length 15 Case}
+
+Let $N = 15 = 3 \times 5$, with $m = 5$ (columns) and $n = 3$ (rows).
+
+\subsection{Spatial Domain Mapping (ComMat)}
+Mapping: $(r, c) \to k = (r \cdot 5 + c \cdot 3) \bmod 15$.
+
+\begin{table}[h]
+\centering
+\caption{Spatial Index Mapping for $N=15$}
+\begin{tabular}{ccc}
+\toprule
+Matrix Position $(r, c)$ & Calculation & Sequence Index $k$ \\
+\midrule
+$(0, 0)$ & $(0 \cdot 5 + 0 \cdot 3) \bmod 15$ & $0$ \\
+$(1, 0)$ & $(1 \cdot 5 + 0 \cdot 3) \bmod 15$ & $5$ \\
+$(0, 1)$ & $(0 \cdot 5 + 1 \cdot 3) \bmod 15$ & $3$ \\
+$(1, 2)$ & $(1 \cdot 5 + 2 \cdot 3) \bmod 15$ & $11$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The resulting $3 \times 5$ Compression Matrix is:
+\begin{equation}
+M(U) = \begin{bmatrix}
+ u_0 & u_3 & u_6 & u_9 & u_{12} \\
+u_5 & u_8 & u_{11} & u_{14} & u_2 \\
+u_{10} & u_{13} & u_1 & u_4 & u_7
+\end{bmatrix}
+\end{equation}
+
+\subsection{Frequency Domain Mapping (CRT)}
+Mapping: $k \to (p, q) = (k \bmod 3, k \bmod 5)$.
+
+\begin{table}[h]
+\centering
+\caption{Frequency Index Correspondence}
+\begin{tabular}{cccc}
+\toprule
+1D DFT Index $k$ & $p = k \bmod 3$ & $q = k \bmod 5$ & 2D DFT Index $(p, q)$ \\
+\midrule
+$0$ & $0$ & $0$ & $(0, 0)$ \\
+$1$ & $1$ & $1$ & $(1, 1)$ \\
+$7$ & $1$ & $2$ & $(1, 2)$ \\
+$11$ & $2$ & $1$ & $(2, 1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verification of Duality}
+Taking $k=7$ (maps to $(p, q) = (1, 2)$):
+\begin{align}
+\text{DFT}_{2D}(1, 2) &= \sum_{r=0}^{2} \sum_{c=0}^{4} M(U)_{r,c} \cdot e^{-2\pi \mathbf{i} \cdot (r/3 + 2c/5)} \\
+&= \sum_{r,c} u_{(5r+3c)} \cdot e^{-2\pi \mathbf{i} (\frac{7r}{3} - 2r + \frac{7c}{5} - c)} \quad (\text{as } 7 \equiv 1 \bmod 3, 7 \equiv 2 \bmod 5) \\
+&= \sum_{\ell=0}^{14} u_\ell \cdot e^{-2\pi \mathbf{i} \cdot 7\ell/15} \cdot e^{2\pi \mathbf{i}(2r+c)} \\
+&= \sum_{\ell=0}^{14} u_\ell \cdot e^{-2\pi \mathbf{i} \cdot 7\ell/15} = \text{DFT}_{1D}(7)
+\end{align}
+The verification confirms the consistency of the theoretical framework.
+
+\section{Discussion and Future Directions}
+
+\subsection{Importance of the Duality}
+\begin{enumerate}
+    \item \textbf{Efficiency}: The ComMat structure allows for highly efficient 2D DFT implementations, which are critical in large-scale searches for Legendre Pairs.
+    \item \textbf{Generalization}: This approach can be extended to higher-dimensional \"Compression Tensors\" for sequence lengths with more than two coprime factors.
+\end{enumerate}
+
+\subsection{Research Outlook}
+\begin{itemize}
+    \item \textbf{Non-Coprime Factorization}: Investigating mappings for cases where $\gcd(m, n) > 1$.
+    \item \textbf{Fast Algorithm Design}: Leveraging the ComMat-CRT relationship to optimize FFT-based search kernels.
+    \item \textbf{Algebraic Generalization}: Interpreting these mappings as automorphisms within the group ring of cyclic groups.
+\end{itemize}
+
+\section*{Acknowledgments}
+This theoretical framework was developed with review assistance from Gemini 2.5 Flash, ensuring mathematical rigor regarding coprime conditions and phase factor identities.
+
+\end{document}

@@ -2,7 +2,7 @@
 
 > 高层次任务管理，详细任务见各项目 todo.md
 
-**最后更新**: 2026-01-14
+**最后更新**: 2026-01-15
 
 ---
 
@@ -12,15 +12,15 @@
 
 #### Legendre Pair 研究
 - **状态**: 进行中
-- **本周重点**: Compression Matrix 索引分析、65 长案例复现
+- **本周重点**: 文献分析、Compression Matrix 索引映射理论
 - **详细任务**: → [projects/legendre_pair/todo.md](./projects/legendre_pair/todo.md)
-- **最新进展**: ✅ DFT 日志分析、文档本地化 (2026-01-14)
+- **最新进展**: ✅ 完成16/19篇文献分析、研究现状总结、LPS Orbit Search集成 (2026-01-15)
 
 #### DFT1 Generic Orbit
-- **状态**: 优化完成，待文档整理
-- **待办**: 整理六项优化经验到学习笔记
+- **状态**: 优化完成，文档已更新
+- **待办**: 补充性能测试数据
 - **详细任务**: → [projects/DFT1_generic_orbit/](./projects/DFT1_generic_orbit/)
-- **最新进展**: ✅ COMLPS Pipeline 文档化 (2026-01-13)
+- **最新进展**: ✅ 六项优化经验整合到 notes.md (2026-01-15)
 
 ### ✍️ 科研写作
 
@@ -33,8 +33,8 @@
 ### 🛠️ 工具和环境
 
 #### AI 工具箱
-- **状态**: 基础完成
-- **最新**: ✅ 论文分析工作流、迁移指南 (2026-01-13)
+- **状态**: 持续完善
+- **最新**: ✅ 每日归档工作流文档化 (2026-01-15)
 - **详细文档**: → [ai_tools/](./ai_tools/)
 
 #### 开发环境
@@ -45,13 +45,24 @@
 
 ## 📚 学习笔记填充
 
-- **状态**: 计划中
-- **优先**: `projects/DFT1_generic_orbit/optimization.md`（趁热整理）
+- **状态**: 部分完成
+- **优先**: ✅ DFT1优化经验已整理到 `projects/DFT1_generic_orbit/notes.md`
 - **其他**: cpp/performance.md, cpp/numerical_computing.md, shell/git_workflow.md
 
 ---
 
-## ✅ 本周完成 (2026-01-13 至 01-14)
+## ✅ 本周完成 (2026-01-13 至 01-15)
+
+### 2026-01-15
+- ✅ Legendre Pair: 完成16/19篇文献系统分析
+- ✅ Legendre Pair: 更新研究现状总结（QLP/LP最新进展）
+- ✅ Legendre Pair: 创建 `notes/` 目录结构（ComMat-DFT理论、Turner Theorem 3.4）
+- ✅ Legendre Pair: 集成 LPS Orbit Search 工具文档
+- ✅ DFT1: 整合 OPTIMIZATION_REPORT 到 notes.md（六项优化）
+- ✅ AI Tools: 创建每日归档工作流文档
+- ✅ 全局: 完成每日归档流程（项目日志、全局日志、TODO更新）
+
+### 2026-01-14
 
 ### 2026-01-14
 - ✅ 科研写作精改训练（3 个关键句子优化）
@@ -67,7 +78,10 @@
 - ✅ 科研写作训练计划与方法描述练习（Writing）
 - ✅ 代码进展归档（COMLPS Pipeline、find_subgroup_n.py）
 
-详细日志: → [logs/2026-01-14.md](./logs/2026-01-14.md) | [logs/2026-01-13.md](./logs/2026-01-13.md)
+详细日志: 
+- [logs/2026-01-15.md](./logs/2026-01-15.md)
+- [logs/2026-01-14.md](./logs/2026-01-14.md) 
+- [logs/2026-01-13.md](./logs/2026-01-13.md)
 
 ---
 
@@ -90,7 +104,7 @@
 ## 📊 统计
 
 - **活跃项目**: 2 (Legendre Pair, DFT1)
-- **本周完成任务**: 4 大项
+- **本周完成任务**: 6 大项
 - **待办任务**: 见各项目 todo.md
 
 ---

@@ -2,7 +2,7 @@
 
 > 记录研究过程中的技术发现、洞察和思考
 
-**最后更新**: 2026-01-13
+**最后更新**: 2026-01-16
 
 ---
 
@@ -32,6 +32,27 @@
 ### 待补充
 
 *(记录实验中的异常现象、模式发现等)*
+
+---
+
+## 💻 代码优化与工程进展
+
+### LPS Orbit Search 代码优化 (2026-01-16)
+
+**Step2 性能优化**：
+- Step2 kernel 输出改为批量缓冲写出（减少 `std::cout` 逐字符开销）
+- `sig2/sig3` 构造由 `std::ostringstream` 改为 `std::to_chars` 追加到 `std::string`
+- 维护 `neg_count`，leaf 处拼接序列字符串时精确 `reserve`，并在同一 leaf 复用到 1~2 条签名输出
+
+**Step2 后处理（pipeline）**：
+- 新增 `step2-postprocess`：对 `step2-run` 的 shard 输出做 `$2/$3` 抽取、`sort -u`、全局 `sort -m -u`、`comm` 求交集，并过滤 `$2∈common && $3∈common`，最后合并为单一输出文件
+- `step2-postprocess` 支持 `--jobs` 并行处理每个 shard 的抽取/排序/过滤（减少线性瓶颈）
+
+**运行入口改进**：
+- 新增 `run-all`：一键跑 Step0 → Step1 → complete → Step2 codegen+make → Step2 分片并行 → Step2 后处理合并
+- `step2-run`/`run-all` 新增 `--lines-per-shard`：控制每个 shard 里最多包含多少行 `comseq`（分片数量动态增长）；`--jobs` 仍表示最大并行进程数
+
+**详细文档**: 见项目代码仓库的 `LPS.orbit.search.update.md`
 
 ---
 

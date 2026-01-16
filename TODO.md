@@ -2,7 +2,7 @@
 
 > 高层次任务管理，详细任务见各项目 todo.md
 
-**最后更新**: 2026-01-15
+**最后更新**: 2026-01-16
 
 ---
 
@@ -12,9 +12,9 @@
 
 #### Legendre Pair 研究
 - **状态**: 进行中
-- **本周重点**: 文献分析、Compression Matrix 索引映射理论
+- **本周重点**: 文献分析、Compression Matrix 索引映射理论、代码优化
 - **详细任务**: → [projects/legendre_pair/todo.md](./projects/legendre_pair/todo.md)
-- **最新进展**: ✅ 完成16/19篇文献分析、研究现状总结、LPS Orbit Search集成 (2026-01-15)
+- **最新进展**: ✅ LPS Orbit Search 代码性能优化 (2026-01-16)
 
 #### DFT1 Generic Orbit
 - **状态**: 优化完成，文档已更新

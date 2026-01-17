@@ -10,11 +10,15 @@
 
 ### 高优先级
 
+- [ ] 目前还未做orbit结合，目前只做了uncompression部分 #orbit #pipeline
+
 - [ ] 整理六项优化经验到学习笔记
   - 目标文件：`projects/DFT1_generic_orbit/optimization.md`
   - 参考文档：`comlps_pipeline.md`
 
 ### 中优先级
+
+- [ ] 补充性能测试数据（优化已完成，待数据完善）#optimization #testing
 
 - [ ] 补充技术笔记
   - 序列重构算法细节

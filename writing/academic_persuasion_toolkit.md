@@ -189,14 +189,18 @@ before any exhaustive enumeration begins.
 
 | 关系 | 词汇 |
 |------|------|
-| 因果 | Thus, Consequently, Therefore, As a result |
+| 因果 | Thus, Consequently, Therefore, As a result, This fact contributed to |
 | 转换 | This enables, This allows, This leads to |
-| 对比 | However, In contrast, While |
+| 对比 | However, In contrast, While, Whereas |
 | 递进 | Moreover, Furthermore, Additionally |
-| 解释 | Specifically, In particular, Namely, Formally |
+| 解释 | Specifically, In particular, Namely, Formally, The likely reason is |
 | 强调 | Notably, Interestingly, Remarkably |
+| 引用数据 | As shown in, As noted in, As indicated by, Table X shows |
 
-**注**：Formally 用于引出形式化定义或精确表述，常与 Intuitively 配对使用。
+**注**：
+- Formally 用于引出形式化定义或精确表述，常与 Intuitively 配对使用
+- "As shown in" 用于引用图表数据，建立数据与结论的直接联系
+- "This fact contributed to" 比简单的 "caused" 更学术，强调因果贡献关系
 
 **常见混淆**: 因果 vs 递进经常被混淆。详细辨析和判断技巧请参考：
 → [因果 vs 递进：常见混淆辨析](toolkit_deep_dive/causality_vs_addition.md)
@@ -213,12 +217,77 @@ before any exhaustive enumeration begins.
 ### 核心技巧
 将数据观察提升为**模式或原理**，并用 `This implies`、`Therefore` 连接。
 
+### Results 写作四步法
+
+基于高质量论文的 Results 部分结构：
+
+**1) 整体概述（Implementation + Achievement）**
+```
+Our [方法/算法] is implemented in [环境/语言].
+Our computations [核心成就的动词] all [范围].
+```
+
+**2) 数据呈现（Tables + Key Numbers）**
+```
+The [性能/结果] is provided in Table/Figure X.
+As shown in Table X, [1-2个关键数据点].
+```
+
+**3) 重点观察（Specific Cases + Comparisons）**
+```
+Notably, [特殊案例或对比].
+For example, [具体数字对比], showing [改进程度].
+```
+
+**4) 初步解释（Why + Implications）**
+```
+This [现象] can be explained by [机制或原因].
+The likely reason is [理论联系].
+```
+
 ### 精品例句
 
-#### 1. 从数据到洞察版
+#### 1. 整体概述版
 ```
-The small equivalence class count for v=72 
-can be explained by the fact that 
+All of our algorithms are implemented in C++,
+and we make use of the FFTW library to quickly calculate the PSD values.
+Our computations exhaustively searched all lengths v ≤ 72.
+```
+
+**拆解**:
+- 实现环境具体化（C++, FFTW library）
+- 核心成就量化（all lengths v ≤ 72）
+- 动词选择：`exhaustively searched` 比 `tested` 更强
+
+#### 2. 数据呈现版
+```
+The timings of our algorithms in practice are provided in Tables 2 and 3.
+As shown in Table 2, all lengths 52 and smaller require
+less than a day of computation time using the multi-level compression method.
+```
+
+**拆解**:
+- `are provided in` - 引导读者查看数据
+- `As shown in` - 建立数据与结论的直接联系
+- 提炼关键数字（52, one day）而非罗列所有数据
+
+#### 3. 对比突出版
+```
+For v = 58, the generation took ≈ 18 days,
+whereas the generation in length 64 took only 12 hours,
+showing the extreme improvement in efficiency achieved by using multi-level compression.
+```
+
+**拆解**:
+- 具体数字对比（18 days vs 12 hours）
+- `whereas` 建立对比关系
+- `showing` 引出对比的意义
+- `extreme improvement` 强化改进程度
+
+#### 4. 从数据到洞察版
+```
+The small equivalence class count for v=72
+can be explained by the fact that
 its divisors 18 and 36 are not periodic Golay numbers.
 ```
 
@@ -227,9 +296,21 @@ its divisors 18 and 36 are not periodic Golay numbers.
 - `can be explained by` - 引出机制
 - 数学事实支撑（divisors not PG numbers）
 
-#### 2. 定理陈述版
+#### 5. 因果贡献版
 ```
-Therefore, the compression values corresponding to 
+This fact contributed to the short computation time in length 72,
+as in comparison the length 64 search had ≈ 160 million candidate pairs,
+while the length 72 search had only 64,601 candidate pairs.
+```
+
+**拆解**:
+- `This fact contributed to` - 建立因果贡献关系
+- `as in comparison` - 引出支撑数据
+- 数量级对比（160 million vs 64,601）增强说服力
+
+#### 6. 定理陈述版
+```
+Therefore, the compression values corresponding to
 indices from the same H-orbit are identical.
 ```
 
@@ -239,7 +320,9 @@ indices from the same H-orbit are identical.
 - 数学表述精确（H-orbit, identical）
 
 ### 使用场景
-- Results 解释实验数据
+- Results 整体结构组织
+- 实验数据的呈现与解释
+- 特殊案例的对比分析
 - Discussion 提炼模式
 - 理论证明的结论
 

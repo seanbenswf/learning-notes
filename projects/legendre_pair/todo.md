@@ -15,6 +15,12 @@
   - ✅ 发现 ComMat-CRT 对偶关系
   - 📄 详见：`notes/ComMat_DFT_discussion/ComMat_DFT_discussion.md`
 
+- [x] 整理Ilias给我发的邮件中和科研有关的内容，列一下后续要学什么内容 #documentation #learning
+  - ✅ 已完成邮件内容整理
+  - 📄 总结文件已生成
+
+- [ ] 根据整理结果提炼todo，生成的总结文件先不进行处理 #documentation #planning
+
 - [ ] 精读 Perera & Kotsireas (2025) - FFT-like 低复杂度算法文献 #fft #algorithm #theory
   - **核心突破：** 算术复杂度从 O(ℓ²) 降至 O(ℓ log ℓ)
   - **速度提升：** 比传统组合算法快99%（ℓ = 45, 63）
@@ -31,6 +37,14 @@
   - 📄 文献卡片：`papers/cards/perera_kotsireas_2025_fft_like.md`
 
 ### 中优先级
+
+- [x] 对所有100长一下的长度进行子群轨道的搜索 #lp #search #subgroup
+  - ✅ 已完成搜索
+
+- [x] 对Lps.orbit.search项目做进一步优化，优化结果在update里 #lp #optimization #code
+  - ✅ 已完成优化
+
+- [ ] 利用codex，整理高效计算compression pair的方法，将其工程化放到github上 #lp #optimization #github
 
 - [ ] 针对 145 长及其他 open 长的 Legendre pair，在现有搜索结果上对其他子群空间进行搜索 #lp #search #subgroup
 - [ ] 整理小本子中第 42 页与第 52 页相关内容 #documentation

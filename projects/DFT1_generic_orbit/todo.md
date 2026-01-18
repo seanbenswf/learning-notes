@@ -12,10 +12,6 @@
 
 - [ ] 目前还未做orbit结合，目前只做了uncompression部分 #orbit #pipeline
 
-- [ ] 整理六项优化经验到学习笔记
-  - 目标文件：`projects/DFT1_generic_orbit/optimization.md`
-  - 参考文档：`comlps_pipeline.md`
-
 ### 中优先级
 
 - [ ] 补充性能测试数据（优化已完成，待数据完善）#optimization #testing
@@ -33,6 +29,12 @@
 ---
 
 ## ✅ 已完成
+
+### 2026-01-15
+
+- [x] 整理六项优化经验到 notes.md #documentation #optimization
+  - 将 OPTIMIZATION_REPORT.md 的内容整合到 notes.md
+  - 涵盖：序列重构优化、并行化改进、COMLPS Pipeline、内存优化、泛型优化、代码优化
 
 ### 2026-01-13
 

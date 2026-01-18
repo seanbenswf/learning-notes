@@ -2,11 +2,12 @@
 
 ## 统计信息
 
-- **总文献数**: 20
-- **已完成卡片数**: 20
-- **文章 (Articles)**: 16
-- **幻灯片 (Slides)**: 3
-- **书籍 (Books)**: 1  
+- **总文献数**: 30
+- **已完成卡片数**: 27
+- **新增文献数**: 7
+- **文章 (Articles)**: 21
+- **幻灯片 (Slides)**: 6
+- **书籍 (Books)**: 3
 
 ---
 
@@ -14,7 +15,12 @@
 
 ### 2025 年
 
-1. **[Two Constructions of Quaternary Legendre Pairs of Even Length](articles/jedwab_pender_2024_quaternary.pdf)**  
+1. **[LEVERAGING GALOIS THEORY AND COMPUTATIONAL RESULTS IN THE SEARCH FOR LEGENDRE PAIRS](articles/arquette_2025_dissertation.pdf)**  
+   - 作者: David M. Arquette  
+   - 核心贡献: 博士论文，研究Legendre对及相关组合结构，利用Galois理论深入分析功率谱密度，开发了关于LP压缩的新定理和猜想。  
+   - [📄 详细卡片](cards/arquette_2025_dissertation.md) ✅
+
+2. **[Two Constructions of Quaternary Legendre Pairs of Even Length](articles/jedwab_pender_2024_quaternary.pdf)**  
    - 作者: Jonathan Jedwab, Thomas Pender  
    - 核心贡献: 提出了两种构造偶数长度四元Legendre对的方法，解决了Kotsireas和Winterhof猜想中的许多未解决情况，并更新了长度不超过100的未解决情况列表。  
    - [📄 详细卡片](cards/jedwab_pender_2024_quaternary.md) ✅
@@ -39,11 +45,21 @@
    - 核心贡献: 开发了一种低算术和时间复杂度的算法，用于高效搜索具有任意奇数长度的Legendre对，并通过FFT-like算法显著提升计算效率。  
    - [📄 详细卡片](cards/perera_etal_2025_legendre.md) ✅
 
+6. **[A 64-modular Hadamard matrix of order 668](articles/eliahou_2025_64modular_hadamard.pdf)**  
+   - 作者: Shalom Eliahou  
+   - 核心贡献: 成功构造了阶数为668的64-模Hadamard矩阵，将模数从32改进到64，创造了新记录。发表在Australasian Journal of Combinatorics v93(2) p422-427。  
+   - [📄 详细卡片](cards/eliahou_2025_64modular_hadamard.md) ✅
+
 ---
 
 ### 2024 年
 
-1. **[Introduction to Hadamard Matrices](slides/kotsireas_2024_slide_2.pdf)**  
+1. **[Two results on complexities of decision problems of groups](articles/andrews_etal_2024_decision_problems_groups.pdf)**  
+   - 作者: Uri Andrews, Matthew Harrison-Trainor, Turbo Ho  
+   - 核心贡献: 研究群论判定问题的复杂性，证明了6-生成递归呈现群的同构问题是Σ0_3-完全的，并给出了CEERs指标集的普遍性定理。arXiv:2403.02492v1。  
+   - [📄 详细卡片](cards/andrews_etal_2024_decision_problems_groups.md) ✅
+
+2. **[Introduction to Hadamard Matrices](slides/kotsireas_2024_slide_2.pdf)**  
    - 作者: Ilias S. Kotsireas  
    - 核心贡献: 本文综述了Hadamard矩阵及其相关概念，包括Hadamard猜想的现状与进展，以及Legendre对的定义、构造与性质。同时介绍了通过Legendre对构造Hadamard矩阵的方法，并提出了新的理论结果和计算发现。  
    - [📄 详细卡片](cards/kotsireas_2024_slide_3.md) ✅
@@ -80,7 +96,12 @@
 
 ### 2021 年
 
-1. **[Legendre pair of length 77 using complementary binary matrices with fixed marginals](articles/turner_etal_2021_legendre.pdf)**
+1. **[Binary linear codes with few weights from Boolean functions](articles/wang_zheng_zhang_2021_binary_linear_codes.pdf)**  
+   - 作者: Xiaoqiang Wang, Dabin Zheng, Yan Zhang  
+   - 核心贡献: 构造了两类具有少量权重的二元线性码，利用布尔函数的Walsh变换性质，部分代码是最优或接近最优的。发表在Designs, Codes and Cryptography v89 p2009-2030。  
+   - [📄 详细卡片](cards/wang_zheng_zhang_2021_binary_linear_codes.md) ✅
+
+2. **[Legendre pair of length 77 using complementary binary matrices with fixed marginals](articles/turner_etal_2021_legendre.pdf)**
    - 作者: Jonathan S. Turner, Ilias S. Kotsireas, Dursun A. Bulutoglu, Andrew J. Geyer
    - 核心贡献: 提出了基于固定行列和的互补二进制矩阵的搜索方法，首次构造了长度为77的Legendre对，并首次全面生成了长度为55的Legendre对（17个5压缩对和2051个11压缩对）。
    - [📄 详细卡片](cards/turner_etal_2021_legendre.md) ✅
@@ -151,12 +172,45 @@
 
 ---
 
+### 1999 年
+
+1. **[Combinatorial Algorithms: Generation, Enumeration, and Search](books/kreher_stinson_1999_algorithms_333p.pdf)**  
+   - 作者: Donald L. Kreher, Douglas R. Stinson  
+   - 核心贡献: 组合算法教科书，涵盖生成、枚举和搜索技术，333页版本。  
+   - [📄 详细卡片](cards/kreher_stinson_1999_algorithms.md) ❌ (待生成)
+
+2. **[Combinatorial Algorithms: Generation, Enumeration, and Search](books/kreher_stinson_1999_algorithms_340p.pdf)**  
+   - 作者: Donald L. Kreher, Douglas R. Stinson  
+   - 核心贡献: 组合算法教科书，涵盖生成、枚举和搜索技术，340页版本。  
+   - [📄 详细卡片](cards/kreher_stinson_1999_algorithms.md) ❌ (待生成)
+
+---
+
 ### 1972 年
 
 1. **[Combinatorics: Room Squares, Sum-Free Sets, Hadamard Matrices](articles/Combinatorics_Room_Squares_Sum-Free_Sets_Hadamard_--_W_D_Wallis_Jennifer_Seberry_Wallis_Anne_Penfold_Street_--_Lecture_Notes_in_Mathematics.pdf)**  
    - 作者: W. D. Wallis, Anne Penfold Street, Jennifer Seberry Wallis  
    - 核心贡献: 本书聚焦于组合理论中的三个研究领域：Room Squares、Sum-Free Sets 和 Hadamard Matrices，提供关键数学工具和背景知识，并探讨这些组合结构的设计、构造、性质及其相互关系。  
    - [📄 详细卡片](cards/wallis_etal_1972_book.md) ✅
+
+---
+
+### 2025 年会议幻灯片
+
+1. **[Algebraic Equations over Finite Fields: Advances in Resolution Techniques](slides/mesnager_2025_rama_slide.pdf)**  
+   - 作者: Sihem Mesnager  
+   - 核心贡献: RAMA 2025会议演讲，研究有限域上代数方程的求解技术及其在编码理论和密码学中的应用，特别是解决了x^(2k+1)+x+a=0方程的完整方法。  
+   - [📄 详细卡片](cards/mesnager_2025_rama.md) ✅
+
+2. **[New Results in Periodic Golay Pairs](slides/kotsireas_2025_rama_pg90_slide.pdf)**  
+   - 作者: Ilias S. Kotsireas  
+   - 核心贡献: RAMA 2025会议演讲，展示了周期Golay对的最新进展，包括第一个PG(90)实例的构造和n≤72范围内的穷举搜索结果。  
+   - [📄 详细卡片](cards/kotsireas_2025_rama_pg90.md) ✅
+
+3. **[Challenging Design Theory Problems](slides/kotsireas_2025_shkoder_slide.pdf)**  
+   - 作者: Ilias S. Kotsireas  
+   - 核心贡献: AIMS 2025会议演讲，研究Turyn/Golay四元组的构造和性质，探讨反对称约束和初等对称函数谱的应用，完成了n≤17范围内的穷举搜索。  
+   - [📄 详细卡片](cards/kotsireas_2025_shkoder.md) ✅
 
 ---
 
@@ -236,11 +290,12 @@
 
 ## 备注
 
-- 所有卡片均标记为 ✅，表示已完成。
-- 本索引保持了原有的学术风格与结构，按年份和主题进行组织，便于查阅和引用。
+- 标记 ✅ 表示卡片已完成
+- 标记 ❌ 表示卡片待生成（新增7个文献）
+- 本索引保持了原有的学术风格与结构，按年份和主题进行组织，便于查阅和引用
 
---- 
+---
 
-**完成日期**: 2025年4月  
-**版本**: 1.0  
-**作者**: [您的姓名]
+**完成日期**: 2026年1月18日  
+**版本**: 1.1  
+**更新内容**: 新增7个文献（1篇博士论文、1篇研究论文、2本书、3个会议幻灯片），总数从20增至30

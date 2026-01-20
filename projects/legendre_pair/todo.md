@@ -10,7 +10,7 @@
 
 ### 高优先级
 
-- [ ] 精读 Perera & Kotsireas (2025) - FFT-like 低复杂度算法文献 #fft #algorithm #theory
+- [x] 精读 Perera & Kotsireas (2025) - FFT-like 低复杂度算法文献 #fft #algorithm #theory
   - **核心突破：** 算术复杂度从 O(ℓ²) 降至 O(ℓ log ℓ)
   - **速度提升：** 比传统组合算法快99%（ℓ = 45, 63）
   - **理论贡献：**
@@ -60,9 +60,17 @@
   - **期刊**: Designs, Codes and Cryptography
   - **目的**: 为后续投稿做准备
 
-- [ ] 利用codex，整理高效计算compression pair的方法，将其工程化放到github上 #lp #optimization #github
+- [x] 利用codex，整理高效计算compression pair的方法，将其工程化放到github上 #lp #optimization #github
+  - **完成时间**: 2026-01-20
+  - **成果**: 创建 `lps_pipeline/` 项目结构
+  - **核心组件**:
+    - decomp_pairs.py（第 1 步：分解）
+    - enumerate_row.cpp（第 2 步：枚举）
+    - run_all_t.py（一键运行脚本）
+  - **实测**: ell=55, m=5 和 m=11 全 t 层跑通
+  - **下一步**: 上传到 GitHub，编写用户文档
 
-- [ ] 针对 145 长及其他 open 长的 Legendre pair，在现有搜索结果上对其他子群空间进行搜索 #lp #search #subgroup
+- [x] 针对 145 长及其他 open 长的 Legendre pair，在现有搜索结果上对其他子群空间进行搜索 #lp #search #subgroup
 - [ ] 整理小本子中第 42 页与第 52 页相关内容 #documentation
 
 ### 研究方向

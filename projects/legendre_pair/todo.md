@@ -10,6 +10,8 @@
 
 ### 高优先级
 
+- [ ] Lps.Orbit.Search项目中：轨道解压缩考虑在一条解压缩中的并行策略实现
+
 - [x] 精读 Perera & Kotsireas (2025) - FFT-like 低复杂度算法文献 #fft #algorithm #theory
   - **核心突破：** 算术复杂度从 O(ℓ²) 降至 O(ℓ log ℓ)
   - **速度提升：** 比传统组合算法快99%（ℓ = 45, 63）

@@ -2,7 +2,7 @@
 
 > 高层次任务管理，详细任务见各项目 todo.md
 
-**最后更新**: 2026-01-20
+**最后更新**: 2026-01-21
 
 ---
 
@@ -23,6 +23,9 @@
   - ✅ 整理所有100长以下长度的子群表格 (2026-01-19)
   - ✅ 完成 LPS Pipeline 项目重构与工程化 (2026-01-20)
   - ✅ 技术文档整理归档到项目结构 (2026-01-20)
+  - ✅ 完成 Compression Matrix 行列独立性定理研究 (2026-01-21)
+  - ✅ 整理小本子第42页内容 (2026-01-21)
+  - ✅ 完善 Com.Lps.Search 项目并提交至仓库 (2026-01-21)
 
 #### DFT1 Generic Orbit
 - **状态**: 优化完成，待文档完善
@@ -78,7 +81,15 @@
 
 ---
 
-## ✅ 本周完成 (2026-01-13 至 01-20)
+## ✅ 本周完成 (2026-01-13 至 01-21)
+
+### 2026-01-21
+- ✅ Legendre Pair: 完成 Compression Matrix 等价类操作研究（行列独立性定理）
+- ✅ Legendre Pair: 创建理论文档 `notes/compression_matrix_equivalence/`
+- ✅ Legendre Pair: 更新研究笔记 `notes.md`
+- ✅ Legendre Pair: 整理小本子第42页内容
+- ✅ Legendre Pair: 完善 Com.Lps.Search 项目并提交至仓库
+- ✅ 全局: 完成每日归档流程
 
 ### 2026-01-20
 - ✅ Legendre Pair: 完成 LPS Pipeline 项目重构与工程化

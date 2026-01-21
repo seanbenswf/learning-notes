@@ -1,0 +1,274 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\geometry{a4paper, margin=1in}
+
+% --- Define Mathematical Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem*{note}{Note}
+
+% --- Metadata ---
+\title{Compression Matrix Equivalence Class Operations}
+\author{Study Notes on Legendre Pairs}
+\date{January 21, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    This document investigates the independence of rows and columns in a compression matrix under equivalence class operations. Specifically, it explores whether it is possible to traverse the equivalence class of the row-sum sequence while keeping the column-sum sequence invariant (and vice versa) through shift and decimation operations.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Problem Background}
+
+\subsection{Compression Matrix Definition}
+
+For a sequence $U$ of length $l = m \times n$, its compression matrix $M(U)$ is defined as an $n \times m$ matrix:
+\begin{equation}
+    M(U)_{i,j} = u_{(i \cdot m + j \cdot n) \bmod l}
+\end{equation}
+where $i = 0, \ldots, n-1$ and $j = 0, \ldots, m-1$.
+
+\subsection{Compression Sequences}
+
+From the compression matrix, two compression sequences can be derived:
+
+\begin{definition}[Row-sum sequence $R$]
+    A sequence of length $n$:
+    \begin{equation}
+        R_i = \sum_{j=0}^{m-1} M(U)_{i,j}, \quad i = 0, \ldots, n-1
+    \end{equation}
+\end{definition}
+
+\begin{definition}[Column-sum sequence $C$]
+    A sequence of length $m$:
+    \begin{equation}
+        C_j = \sum_{i=0}^{n-1} M(U)_{i,j}, \quad j = 0, \ldots, m-1
+    \end{equation}
+\end{definition}
+
+\subsection{Charm Bracelet Class Equivalence}
+
+Two sequences are considered equivalent if one can be obtained from the other by a composition of the following operations:
+
+\begin{enumerate}
+    \item \textbf{Shift (Cyclic Shift)}: $U \to [u_k, u_{k+1}, \ldots, u_{l-1}, u_0, \ldots, u_{k-1}]$
+    \begin{itemize}
+        \item Parameter $k \in \{0, 1, \ldots, l-1\}$.
+    \end{itemize}
+    \item \textbf{Decimation}: $U \to [u_0, u_d, u_{2d}, \ldots]$ (indices mod $l$)
+    \begin{itemize}
+        \item Parameter $d$ must satisfy $\gcd(d, l) = 1$ (coprime to $l$).
+        \item This ensures that the decimation is a bijective mapping.
+    \end{itemize}
+\end{enumerate}
+
+\section{Core Problem and Main Conclusion}
+
+\textbf{Problem Statement:} When performing equivalence class operations (shift + decimation) on the original sequence $U$, is it possible to:
+\begin{itemize}
+    \item Keep the column-sum sequence $C$ invariant?
+    \item Simultaneously let the row-sum sequence $R$ traverse its own equivalence class?
+\end{itemize}
+
+\textbf{Main Conclusion:} Yes, it is possible. By carefully selecting the equivalence class operations, one can traverse all equivalence classes of the row-sum sequence (all combinations of shift + decimation) while keeping the column-sum sequence completely invariant.
+
+\textbf{Symmetry:} Due to the symmetry of rows and columns, the converse is also true: one can keep the row-sum sequence invariant while traversing the equivalence classes of the column-sum sequence.
+
+\section{Decomposition and Proof}
+
+The problem is decomposed into two sub-problems: the shift operation and the decimation operation.
+
+\subsection{Shift Operation}
+
+\textbf{Question:} For a shift of $k$ on the original sequence $U$, what values of $k$ keep the column-sum sequence invariant while shifting the row-sum sequence?
+
+\textbf{Analysis:}
+Let the shifted sequence be $U'$, where $u'_t = u_{(t+k) \bmod l}$. The compression matrix becomes:
+\begin{equation}
+    M(U')_{i,j} = u_{((i \cdot m + j \cdot n) + k) \bmod l}
+\end{equation}
+
+\textbf{Key Discovery:} When $k = m$ (shifting by one "column period"):
+\begin{equation}
+    M(U')_{i,j} = u_{((i+1) \cdot m + j \cdot n) \bmod l} = M(U)_{(i+1) \bmod n, j}
+\end{equation}
+
+\textbf{Conclusion:}
+\begin{itemize}
+    \item \textbf{Shift by $m$}: The row index cycles $i \to (i+1) \bmod n$, while the column index remains unchanged.
+    \item The column-sum sequence remains completely invariant.
+    \item The row-sum sequence undergoes a cyclic shift.
+\end{itemize}
+Therefore, shifts by $m, 2m, 3m, \ldots, (n-1)m$ allow the row-sum sequence to traverse all its shift equivalence classes while keeping the column-sum sequence invariant.
+
+\subsection{Decimation Operation}
+
+\textbf{Question:} For a decimation of $d$ on the original sequence $U$, what values of $d$ keep the column-sum sequence invariant while decimating the row-sum sequence?
+
+\textbf{Key Conclusion:} $d = 1 + m \cdot k$ (where $k$ is an integer, and $\gcd(d, l) = 1$).
+
+\subsubsection{Derivation}
+
+Let the decimated sequence be $U'$, where $u'_t = u_{(t \cdot d) \bmod l}$. The new compression matrix is:
+\begin{equation}
+    M(U')_{i,j} = u'_{(i \cdot m + j \cdot n) \bmod l} = u_{((i \cdot m + j \cdot n) \cdot d) \bmod l}
+\end{equation}
+Expanding this:
+\begin{equation}
+    M(U')_{i,j} = u_{(i \cdot m \cdot d + j \cdot n \cdot d) \bmod l}
+\end{equation}
+When $d = 1 + m \cdot k$:
+\begin{align}
+    M(U')_{i,j} &= u_{(i \cdot m \cdot (1 + m \cdot k) + j \cdot n \cdot (1 + m \cdot k)) \bmod l} \\
+    &= u_{(i \cdot m + i \cdot m^2 \cdot k + j \cdot n + j \cdot n \cdot m \cdot k) \bmod l}
+\end{align}
+
+\textbf{Key Observation:} Since $l = m \cdot n$, we have:
+\begin{equation}
+    j \cdot n \cdot m \cdot k = j \cdot l \cdot k \equiv 0 \pmod{l}
+\end{equation}
+Therefore:
+\begin{equation}
+    M(U')_{i,j} = u_{(i \cdot m \cdot d + j \cdot n) \bmod l}
+\end{equation}
+
+\subsubsection{Column-sum Sequence Analysis}
+
+For the $j$-th column, the elements after decimation are:
+\begin{equation}
+    M(U')_{i,j} = u_{(i \cdot m \cdot d + j \cdot n) \bmod l}
+\end{equation}
+Since $i \cdot m \cdot d \bmod l = (i \cdot d \bmod n) \cdot m$ (assuming $\gcd(d, n)$ plays a role, effectively reordering rows), we essentially have:
+\begin{equation}
+    M(U')_{i,j} = M(U)_{(i \cdot d \bmod n), j}
+\end{equation}
+
+\textbf{Key Discovery:}
+\begin{itemize}
+    \item Decimation $d = 1 + m \cdot k$ causes a \textbf{reordering of elements within a column}.
+    \item The element at row $i$ moves to row $(i \cdot d \bmod n)$.
+    \item The set of elements in each column remains unchanged; only their positions within the column change.
+\end{itemize}
+
+\textbf{Conclusion:}
+\begin{itemize}
+    \item The multiset of elements in each column is identical.
+    \item Therefore, the \textbf{sum of each column remains completely invariant}.
+    \item The column-sum sequence $C = [C_0, C_1, \ldots, C_{m-1}]$ is invariant.
+\end{itemize}
+
+\subsubsection{Row-sum Sequence Analysis}
+
+For the $i$-th row, the element indices are:
+\begin{equation}
+    M(U')_{i,j} = u_{(i \cdot m \cdot d + j \cdot n \cdot d) \bmod l}
+\end{equation}
+As $j$ varies from $0$ to $m-1$, the indices increase by a step of $n \cdot d$. This is equivalent to applying decimation $d$ to the original row.
+
+\textbf{Conclusion:} The row-sum sequence undergoes decimation by $d$.
+
+\subsection{Completeness Proof}
+
+\textbf{Goal:} Prove that $d = 1 + m \cdot k$ generates \textbf{all} decimation equivalence classes for the row-sum sequence.
+
+For the row-sum sequence (length $n$), its decimation equivalence classes are generated by all $d'$ satisfying $\gcd(d', n) = 1$, i.e., $\mathbb{Z}_n^* = \{d' : 1 \leq d' < n, \gcd(d', n) = 1\}$.
+
+\textbf{Key Observation:} The decimation effect on the row-sum sequence depends only on $d \bmod n$ (since row indices are $\bmod n$).
+
+\begin{theorem}
+    If $\gcd(m, n) = 1$, then:
+    \begin{equation}
+        \{(1 + m \cdot k) \bmod n : \gcd(1 + m \cdot k, l) = 1\} = \mathbb{Z}_n^*
+    \end{equation}
+\end{theorem}
+
+\begin{proof}
+    First, note that for $d = 1 + m \cdot k$:
+    \begin{itemize}
+        \item $d \equiv 1 \pmod{m}$, so $\gcd(d, m) = 1$ always holds.
+        \item Since $l = m \cdot n$ and $\gcd(m, n) = 1$, we have:
+        \begin{equation}
+            \gcd(d, l) = 1 \iff \gcd(d, m) = 1 \land \gcd(d, n) = 1 \iff \gcd(d, n) = 1
+        \end{equation}
+    \end{itemize}
+    Thus, the condition $\gcd(1 + m \cdot k, l) = 1$ is equivalent to $\gcd(1 + m \cdot k, n) = 1$.
+
+    Let $A = \{(1 + m \cdot k) \bmod n : \gcd(1 + m \cdot k, n) = 1\}$. We need to show $A = \mathbb{Z}_n^*$.
+
+    \textbf{(1) $A \subseteq \mathbb{Z}_n^*$:}
+    If $\gcd(1 + m \cdot k, n) = 1$, let $d' = (1 + m \cdot k) \bmod n$. Then $\gcd(d', n) = 1$, so $d' \in \mathbb{Z}_n^*$.
+
+    \textbf{(2) $\mathbb{Z}_n^* \subseteq A$:}
+    For any $d' \in \mathbb{Z}_n^*$, i.e., $\gcd(d', n) = 1$. We need to find $k$ such that $1 + m \cdot k \equiv d' \pmod{n}$, or $m \cdot k \equiv d' - 1 \pmod{n}$.
+    Since $\gcd(m, n) = 1$, $m$ has an inverse $m^{-1}$ in $\mathbb{Z}_n$. Thus:
+    \begin{equation}
+        k \equiv m^{-1} \cdot (d' - 1) \pmod{n}
+    \end{equation}
+    For this $k$, $1 + m \cdot k \equiv d' \pmod{n}$. Since $\gcd(d', n) = 1$, it follows that $\gcd(1 + m \cdot k, n) = 1$. Therefore $d' \in A$.
+
+    \textbf{Conclusion:} $A = \mathbb{Z}_n^*$.
+\end{proof}
+
+This means when $\gcd(m, n) = 1$, by choosing different $k$, we can let $(1 + m \cdot k) \bmod n$ traverse all elements of $\mathbb{Z}_n^*$. Thus, we can \textbf{traverse all decimation equivalence classes of the row-sum sequence} while keeping the column-sum sequence invariant.
+
+\begin{note}
+    If $\gcd(m, n) = g > 1$, we can only traverse a subset of the decimation equivalence classes.
+\end{note}
+
+\section{Summary of Conclusions}
+
+\subsection{Row-Column Independence Theorem}
+
+\begin{theorem}
+    Let $l = m \times n$ with $\gcd(m, n) = 1$. Then:
+
+    \begin{enumerate}
+        \item \textbf{Keep Column-sum Invariant, Traverse Row-sum Classes}:
+        \begin{itemize}
+            \item \textbf{Shift:} $k = t \cdot m$ ($t = 0, \ldots, n-1$) shifts the row-sum sequence.
+            \item \textbf{Decimation:} $d = 1 + m \cdot k$ (satisfying $\gcd(d, l) = 1$) decimates the row-sum sequence.
+            \item \textbf{Result:} Can traverse all equivalence classes of the row-sum sequence while the column-sum sequence remains completely invariant.
+        \end{itemize}
+
+        \item \textbf{Keep Row-sum Invariant, Traverse Column-sum Classes} (Symmetric Case):
+        \begin{itemize}
+            \item \textbf{Shift:} $k = t \cdot n$ ($t = 0, \ldots, m-1$) shifts the column-sum sequence.
+            \item \textbf{Decimation:} $d = 1 + n \cdot k$ (satisfying $\gcd(d, l) = 1$) decimates the column-sum sequence.
+            \item \textbf{Result:} Can traverse all equivalence classes of the column-sum sequence while the row-sum sequence remains completely invariant.
+        \end{itemize}
+    \end{enumerate}
+\end{theorem}
+
+\subsection{Application Significance}
+
+This result is significant for Legendre Pair search algorithms:
+\begin{itemize}
+    \item It allows fixing one compression sequence (e.g., column-sum) and searching only for the equivalence class representatives of the other (e.g., row-sum).
+    \item This significantly reduces the search space by avoiding redundant searches of equivalent sequences.
+    \item It provides a theoretical basis for Partial Sequences Filling algorithms.
+\end{itemize}
+
+\end{document}

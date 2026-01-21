@@ -8,6 +8,31 @@
 
 ## 📝 理论洞察
 
+### Compression Matrix 行列独立性定理 (2026-01-21)
+
+**核心发现**：
+- 在对原序列 $U$ 进行等价类操作（shift + decimation）时，可以保持一个 compression sequence（如列和序列）不变，同时让另一个 compression sequence（如行和序列）遍历其所有等价类
+- 当 $\gcd(m, n) = 1$ 时，通过适当的等价类操作可以完整遍历行和序列的所有等价类（shift + decimation 的所有组合）
+- 对称性：可以保持行和序列不变，同时让列和序列遍历其等价类
+
+**关键结论**：
+1. **保持列和不变，遍历行和等价类**：
+   - Shift 操作：$k = t \cdot m$（$t = 0, 1, \ldots, n-1$）让行和做所有 shift
+   - Decimation 操作：$d = 1 + m \cdot k$（满足 $\gcd(d, l) = 1$）让行和做所有 decimation
+   - 组合：可以遍历行和序列的所有等价类，同时列和序列完全不变
+
+2. **保持行和不变，遍历列和等价类**（对称情况）：
+   - Shift 操作：$k = t \cdot n$（$t = 0, 1, \ldots, m-1$）让列和做所有 shift
+   - Decimation 操作：$d = 1 + n \cdot k$（满足 $\gcd(d, l) = 1$）让列和做所有 decimation
+   - 组合：可以遍历列和序列的所有等价类，同时行和序列完全不变
+
+**应用意义**：
+- 可以固定一个 compression sequence，只搜索另一个 compression sequence 的等价类代表
+- 大幅减少搜索空间，避免重复搜索等价的序列
+- 为 Partial Sequences Filling 算法提供理论基础
+
+**详细文档**: 见 `notes/compression_matrix_equivalence/compression_matrix_equivalence.md`
+
 ### Theorem 3.4 的频率覆盖分析 (2026-01-13)
 
 **核心发现**：
@@ -126,4 +151,5 @@
 
 ## 🔄 更新日志
 
+- 2026-01-21: 添加 Compression Matrix 行列独立性定理
 - 2026-01-13: 创建笔记文件，添加 Theorem 3.4 分析

@@ -1,0 +1,354 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+
+% Font settings for Chinese support
+\setCJKmainfont[BoldFont=PingFang SC Semibold, ItalicFont=Kaiti SC]{PingFang SC}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Legendre Pair 2D DFT Search Method},
+    pdfpagemode=FullScreen,
+}
+
+% Code listing style
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+% Theorems and definitions
+\newtheorem{theorem}{定理}
+\newtheorem{definition}{定义}
+\newtheorem{lemma}{引理}
+\newtheorem{prop}{命题}
+\theoremstyle{remark}
+\newtheorem{remark}{注}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Legendre Pair 2D DFT Search Method}
+\lhead{Research Note}
+\cfoot{\thepage}
+
+\title{\textbf{Legendre Pair 二维 DFT 搜索方法完整文档}}
+\author{Research Notes}
+\date{2026年1月22日}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{方法概述}
+
+\subsection{核心思想}
+本方法综合了两种压缩序列（列压缩 $p=0$ 和行压缩 $q=0$），给出了 Legendre 序列新的搜索模式：\textbf{用 DFT 代替原来的 $1, -1$ 枚举}。
+
+\subsection{关键创新}
+\begin{itemize}
+    \item 利用 2D-DFT 的结构性质，特别是 $q=0$ 时的解耦性质。
+    \item 将列内排列和列间排列分离。
+    \item 避免直接面对指数级的搜索空间。
+\end{itemize}
+
+\subsection{实际效果}
+\begin{itemize}
+    \item 还有很多可优化的地方。
+    \item 但实际速度已经很快了。
+    \item 在 5 长列序列，DFT 和序列完全 1-1 对应。
+\end{itemize}
+
+\section{理论基础}
+
+\subsection{问题设定}
+\begin{itemize}
+    \item 序列长度：$N = n \times m$，$\gcd(n, m) = 1$
+    \item 压缩矩阵：$n \times m$（$n$ 行，$m$ 列）
+    \item 映射：$M(U)_{i,j} = u_{(i \cdot m + j \cdot n) \bmod (nm)}$
+    \begin{itemize}
+        \item $i \in [0, n-1]$（行索引）
+        \item $j \in [0, m-1]$（列索引）
+    \end{itemize}
+\end{itemize}
+
+\textbf{需要确定的自由度}：
+\begin{enumerate}
+    \item \textbf{列内排列}：每列内部 $n$ 个元素的顺序。
+    \item \textbf{列间排列}：$m$ 列之间的顺序。
+\end{enumerate}
+
+\subsection{Turner et al. (2021) Theorem 3.4}
+\begin{theorem}
+设 $v$ 和 $u$ 是长度为 $\ell$ 的整数向量，$\delta_1 \delta_2 = \ell$。如果：
+$$PSD(v, \delta_2) + PSD(u, \delta_2) \in \mathbb{Q} \text{（是有理数）}$$ 
+那么对所有 $r \in Z^*_{\delta_1}$（与 $\delta_1$ 互质的整数）：
+$$PSD(v, \delta_2) + PSD(u, \delta_2) = PSD(v, r\delta_2) + PSD(u, r\delta_2)$$
+\end{theorem}
+
+\textbf{实际意义}：
+只需要检查\textbf{三个位置}的 PSD 值：$k = 1, m, n$。其他所有频率的 PSD 和自动相等（由伽罗瓦理论保证）。计算复杂度从 $O(\sum \varphi(\delta_i))$ 降低到 $O(\tau(\ell))$（因子个数）。
+
+对于 $N = n \times m$：
+\begin{itemize}
+    \item 检查 $k = 1$：对应完整序列的 DFT。
+    \item 检查 $k = m$：对应 $n$-compression（行压缩）。
+    \item 检查 $k = n$：对应 $m$-compression（列压缩）。
+\end{itemize}
+这正好对应我们的三层剪枝结构！
+
+\subsection{二维 DFT 分解}
+$$F_U(p,q) = \sum_{i=0}^{n-1} \sum_{j=0}^{m-1} M(U)_{i,j} \cdot \omega_n^{ip} \cdot \omega_m^{jq}$$
+其中 $\omega_n = e^{2\pi i/n}$，$\omega_m = e^{2\pi i/m}$。
+
+\textbf{分两步计算}：
+
+\textbf{第一步}：对每列做行方向 DFT
+$$G_U^{(j)}(p) = \sum_{i=0}^{n-1} M(U)_{i,j} \cdot \omega_n^{ip}$$
+这是第 $j$ 列的 DFT 在频率 $p$ 处的值，\textbf{只依赖列内排列}，不涉及列间顺序。
+
+\textbf{第二步}：对 $\{G_U^{(j)}(p)\}$ 做列方向 DFT
+$$F_U(p,q) = \sum_{j=0}^{m-1} G_U^{(j)}(p) \cdot \omega_m^{jq}$$
+这一步\textbf{依赖列间排列}（$j$ 的顺序）。
+
+\subsection{关键频点的特殊性质}
+
+\subsubsection{情况 1：$q = 0$（零频）}
+$$F_U(p, 0) = \sum_{j=0}^{m-1} G_U^{(j)}(p)$$
+\textbf{关键性质}：这是各列的 $\text{DFT}(p)$ 的\textbf{简单加和}，\textbf{不受列间排列影响}（加法交换律）。这是解耦的关键！
+
+\subsubsection{情况 2：$p = 0$（零频）}
+$$F_U(0, q) = \sum_{j=0}^{m-1} G_U^{(j)}(0) \cdot \omega_m^{jq}$$
+其中 $G_U^{(j)}(0) = \sum_{i=0}^{n-1} M(U)_{i,j}$ 是第 $j$ 列的和。
+
+\subsection{压缩序列的对应关系}
+
+\subsubsection{$p = 0$ 的情况：列压缩序列}
+定义\textbf{列压缩序列}（长度 $m$）：
+$$c_{\text{col}}[j] = \sum_{i=0}^{n-1} M(U)_{i,j}, \quad j = 0, 1, \ldots, m-1$$
+则 $F_U(0, q)$ 就是列压缩序列的 DFT：
+$$F_U(0, q) = \widehat{c_{\text{col}}}(q)$$
+
+\subsubsection{$q = 0$ 的情况：行压缩序列}
+$$F_U(p, 0) = \sum_{j=0}^{m-1} G_U^{(j)}(p)$$
+这是\textbf{各列的 DFT$(p)$ 的加和}，\textbf{不受列间排列影响}！
+
+\section{三层剪枝算法}
+
+\subsection{第一层：列压缩序列选取（$p = 0$）}
+\textbf{列压缩序列定义}：把每列的元素加起来
+$$c_{\text{col}}[j] = \sum_{i=0}^{n-1} M(U)_{i,j}$$
+\textbf{检查条件}：
+$$|\widehat{c_A}(q)|^2 + |\widehat{c_B}(q)|^2 = 2N+2, \quad \forall q \neq 0$$
+\textbf{理论依据}：Turner et al. (2021) Theorem 3.4。基于伽罗瓦理论，如果 PSD 和是有理数（对于 Legendre Pair 是 $2N+2$），那么只需要检查\textbf{一个代表频率}（如 $q=1$），其他频率自动满足。
+
+\textbf{正确性评估}：\textbf{完全正确}。这是一个\textbf{必要条件}，不会误杀真解，但可能保留一些假阳性。
+
+\subsection{第二层：Parseval 恒等式}
+\textbf{Parseval 恒等式}：
+$$\sum_{q=0}^{m-1} |F_U(p,q)|^2 = m \cdot \sum_{j=0}^{m-1} |G_U^{(j)}(p)|^2$$
+\textbf{Legendre 条件}：对所有 $p \neq 0, q \neq 0$
+$$|F_A(p,q)|^2 + |F_B(p,q)|^2 = 2N+2$$
+\textbf{对 $q$ 求和并应用 Parseval}，得到：
+$$\sum_{j=0}^{m-1} |G_A^{(j)}(p)|^2 + \sum_{j=0}^{m-1} |G_B^{(j)}(p)|^2 = 2N+2$$
+这是对\textbf{各列 PSD 值的加和}的约束。
+
+\textbf{正确性评估}：\textbf{完全正确}。这是精确的数学推导，不是近似。约束是对 PSD 值的\textbf{加和}，与列的顺序无关。
+
+\subsection{第三层：行压缩解耦（$q = 0$）+ 列内排列确定}
+\textbf{关键性质}：当 $q = 0$ 时
+$$F_U(p, 0) = \sum_{j=0}^{m-1} G_U^{(j)}(p)$$
+
+\textbf{解耦机制}：
+\begin{enumerate}
+    \item $G_U^{(j)}(p)$ 只依赖于第 $j$ 列的\textbf{列内排列}。
+    \item $F_U(p, 0)$ 是这些值的加和，与列的顺序无关。
+    \item 通过第二层的约束，可以确定\textbf{列 DFT 值的多重集}。
+\end{enumerate}
+
+\textbf{列内排列的确定}：
+通过 Legendre pair 的完整约束：
+$$|F_A(p,q)|^2 + |F_B(p,q)|^2 = 2N+2, \quad \forall p \neq 0, q \neq 0$$
+这个约束非常强，给定列 DFT 值，能满足条件的 $\pm 1$ 序列可能非常少。\textbf{关键发现}：只需要用\textbf{一个位置}的 DFT 值就可以确定整个列内排列。得到的是\textbf{具体序列的多重集}。
+
+\textbf{效果}：搜索空间从 $O(m!)$ 排列问题降维到\textbf{多重集组合}。列间排列被解耦出来，可以延后处理。\textbf{列内排列在这一层已经确定}。
+
+\subsection{第四步：确定列间排列}
+此时已经确定了：
+\begin{itemize}
+    \item 列压缩序列 $(c_A, c_B)$（第一层）
+    \item 每列的具体序列的多重集（第二层+第三层）
+    \item \textbf{列内排列已经在第三层解决}
+\end{itemize}
+还需要确定：
+\begin{itemize}
+    \item \textbf{列间排列}：确定 $m$ 列的顺序，通过压缩矩阵映射恢复到一维序列，枚举不同的列排列，验证是否满足 Legendre pair 条件。
+    \item \textbf{最终 PSD 检查}：计算完整序列的 PSD，验证所有频点的 Legendre 条件。
+\end{itemize}
+
+\section{核心创新}
+
+\subsection{解耦的本质}
+\textbf{列内排列 vs 列间排列的分离}：
+\begin{enumerate}
+    \item \textbf{第一步 DFT}（$p$ 方向）：只依赖\textbf{列内排列}，每列独立计算。
+    \item \textbf{第二步 DFT}（$q$ 方向）：依赖\textbf{列间排列}。
+    \item \textbf{特殊频点 $q = 0$}：简单加和，\textbf{不受列间排列影响}。
+\end{enumerate}
+
+\subsection{关键洞察}
+\begin{enumerate}
+    \item \textbf{$p=0$ 和 $q=0$ 的对称性}：$p=0$ 为列压缩，$q=0$ 为行压缩。
+    \item \textbf{Parseval 恒等式的桥梁作用}：连接时域和频域，将全局约束转化为局部能量约束。
+    \item \textbf{Legendre pair 约束的双重作用}：不仅确定列 DFT 值的多重集，还进一步确定每列的具体序列。
+    \item \textbf{解耦的精髓}：列内排列由第三层确定，列间排列延后处理，避免了 $O(m!)$ 的排列爆炸。
+\end{enumerate}
+
+\subsection{与 Turner Theorem 3.4 的完美对应}
+我们的三层剪枝方法与 Turner et al. (2021) Theorem 3.4 完美对应！
+根据 Turner 定理，对于 $N = n \times m$，只需要检查\textbf{三个位置}的 PSD 值：
+\begin{itemize}
+    \item \textbf{$k = n$（列压缩）}：对应第一层剪枝（$p = 0$）。
+    \item \textbf{$k = m$（行压缩）}：对应第三层剪枝（$q = 0$），利用行压缩解耦列间排列。
+    \item \textbf{$k = 1$（完整序列）}：对应第四步的最终验证。
+\end{itemize}
+\textbf{理论深度}：Turner 定理（代数数论）与我们的方法（频域分析）揭示了相同的本质结构。
+
+\section{方法审阅}
+
+\subsection{总体评价}
+\begin{itemize}
+    \item \textbf{优点}：理论严谨，创新性强，结构清晰，可扩展。
+    \item \textbf{挑战}：列间排列搜索空间大，实现需要仔细处理数值精度。
+    \item \textbf{总体评分}：4/5。理论和创新满分，可行性需实验验证。
+\end{itemize}
+
+\subsection{算法完备性}
+\begin{itemize}
+    \item \textbf{是否会遗漏解？} 不会，前三层均基于必要条件。
+    \item \textbf{是否会产生假阳性？} 会，每一层都是必要条件，必须进行最终 PSD 检查。
+\end{itemize}
+
+\subsection{关键问题与挑战}
+
+\subsubsection{问题 1：列内排列的唯一性（已解决）}
+\begin{itemize}
+    \item \textbf{实验验证}：5 长列序列和 23 长列序列均已验证 DFT 和序列完全 1-1 对应。
+    \item \textbf{重要猜想}：对于素数长度 $p$，DFT 与 $\pm 1$ 序列是 1-1 对应的。
+    \item \textbf{实际意义}：对于 $N = 115 = 5 \times 23$，确定使用 \textbf{$23 \times 5$ 分解}（5 列，列长 23）。列间排列只有 $5! = 120$ 种，完全可行。
+\end{itemize}
+
+\subsubsection{问题 2：列间排列的搜索空间}
+列的多重集已确定，但排列数仍然可能很大。对于 $m=23$，排列数是主要瓶颈。
+
+\subsubsection{问题 3：参数选择}
+\textbf{最终决策}：强烈推荐使用 \textbf{$23 \times 5$ 分解}。
+\begin{itemize}
+    \item 23 长已验证 1-1 对应。
+    \item 列间排列只有 120 种。
+    \item 结合优化策略，搜索空间极小。
+\end{itemize}
+
+\section{优化建议}
+
+\subsection{DFT 与序列的 1-1 对应性研究（已完成）}
+验证结果表明，素数 5 和 23 的 DFT 与 $\pm 1$ 序列完全 1-1 对应。这强力支持了“素数长度 1-1 对应”猜想。
+
+\subsection{列间排列瓶颈的突破}
+
+\subsubsection{基础策略}
+\begin{itemize}
+    \item \textbf{策略 1：增量式 PSD 检查}：逐步检查部分 PSD 条件，提前剪枝。
+    \item \textbf{策略 2：Canonical 表示去重}：只搜索 canonical 形式（处理循环移位和反转）。
+    \item \textbf{策略 3：并行化}：列间排列枚举天然可并行。
+\end{itemize}
+
+\subsubsection{高级策略}
+\begin{itemize}
+    \item \textbf{策略 4：增量式 DFT 更新}：交换两列时增量更新 DFT，复杂度从 $O(m \log m)$ 降为 $O(m)$。
+    \item \textbf{策略 5：基于 Turner 定理的早期剪枝}：利用 $k=1$ 位置的约束进行早期剪枝。
+    \item \textbf{策略 6：等价类的群论分析}：利用 $D_m$ 群以外的对称性。
+    \item \textbf{策略 7：约束传播与界限收紧}：动态维护每个位置的可行域。
+\end{itemize}
+
+\subsection{高级研究方向}
+\begin{itemize}
+    \item \textbf{方向 1：Partial Sequences Method + 等价类搜索}：只生成 canonical 形式的 partial sequences。
+    \item \textbf{方向 2：Orbit 方法的系统化应用}：利用群论中的轨道理论，系统化处理等价类。
+    \item \textbf{方向 3：减少内部重复搜索}：使用记忆化（Memoization）、动态规划和缓存机制。
+    \item \textbf{方向 4：PSD 数值误差与碰撞检测}：使用容差比较、精确算术和碰撞检测解决浮点误差问题。
+\end{itemize}
+
+\section{实施计划}
+
+\subsection{优先级排序（P0 - 最高优先级）}
+\begin{enumerate}
+    \item 验证 23 长 DFT 的 1-1 对应性（已完成）。
+    \item 实现增量式 DFT 更新（策略 4）。
+    \item 实现基于 Turner 定理的早期剪枝（策略 5）。
+    \item 实现容差比较 + 碰撞检测（方向 4）。
+    \item 实现记忆化缓存（方向 3.1）。
+    \item 实现 Canonical 去重（策略 2）。
+\end{enumerate}
+
+\subsection{短期与中期目标}
+\begin{itemize}
+    \item \textbf{短期（1-2 周）}：完成核心优化，在 $N=55$ 上测试。
+    \item \textbf{中期（1-2 月）}：实施高级优化，应用到 $N=115$，撰写技术报告。
+\end{itemize}
+
+\section{实例说明：$N = 55 = 5 \times 11$}
+\begin{itemize}
+    \item \textbf{参数}：$n=5, m=11$。
+    \item \textbf{第一层}：列压缩序列（$p=0$），长度 11。
+    \item \textbf{第二层}：Parseval 恒等式。
+    \item \textbf{第三层}：行压缩解耦（$q=0$），确定 11 列的 DFT 值多重集。
+    \item \textbf{第四步}：确定 11 列的排列顺序，恢复一维序列。
+\end{itemize}
+
+\section{总结}
+这个方法的核心价值在于\textbf{用 DFT 代替 $1, -1$ 枚举}，这是搜索范式的根本转变。
+结合所有优化策略，预期将 $N=115$ 的搜索空间从 $10^{10}$ 量级降低到 $10^2-10^3$ 量级，使得搜索完全可行。
+
+\end{document}

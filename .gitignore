@@ -12,8 +12,7 @@ build/
 dist/
 bin/
 tmp/
-project/
-task_review_thesis/
+
 
 # Papers
 papers/*.pdf
@@ -89,3 +88,5 @@ test-*.js
 
 #private
 /private/
+/projects/
+/task_review_thesis/

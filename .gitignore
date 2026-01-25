@@ -12,6 +12,8 @@ build/
 dist/
 bin/
 tmp/
+project/
+task_review_thesis/
 
 # Papers
 papers/*.pdf
